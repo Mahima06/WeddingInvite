@@ -36,8 +36,9 @@ One static page (`index.html`, CSS and JS inline), one calendar file, no backend
 - The first time the details face up: the split-flap countdown runs, the music starts (a touch is what lets phones play sound),
   and the petals start falling. A small speaker icon in the pass header mutes and unmutes; music pauses when the page is hidden.
 - Without scripting the details simply show, with no cover. If the main script fails, a tap on the cover still turns it.
-- The song is `audio/bhageshri.m4a` ("Bhageshri" by Janapriyan Levine, used with permission), AAC 96 kbps, loaded only after the flip.
-  To replace it: `afconvert -f m4af -d aac@44100 -b 96000 <your file> audio/bhageshri.m4a`.
+- The song is `audio/o-rangrez.m4a` ("O Rangrez", flute cover by Panchajanya Dey, The Singing Flute), AAC 96 kbps,
+  1:24 and looped, loaded only after the first reveal. Check you have permission before publishing it.
+  To replace it: `afconvert -f m4af -d aac@44100 -b 96000 <your file> audio/o-rangrez.m4a` (or change `data-src` on `#bgm`).
 - `tools/serve.py` answers byte-range requests, so the song also plays on an iPhone during local testing.
 
 ## Calendar file rules
