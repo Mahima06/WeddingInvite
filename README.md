@@ -34,7 +34,10 @@ One static page (`index.html`, CSS and JS inline), one calendar file, no backend
 - The guest holds the card and drags it sideways: it lifts, tilts and follows the finger, then settles with a small overshoot.
   A quick tap or Enter/Space also turns it. It can be turned back the same way.
 - The first time the details face up: the split-flap countdown runs, the music starts (a touch is what lets phones play sound),
-  and the petals start falling. A small speaker icon in the pass header mutes and unmutes; music pauses when the page is hidden.
+  "Invitation to follow", the calendar button and the links below fade in (they stay hidden until then),
+  and a shower of petals starts (36 at a time on phones). The music fades in over 3 seconds (through a Web Audio gain,
+  since iPhones ignore audio.volume). A small speaker icon in the pass header mutes and unmutes (1.5 s fade back in);
+  music pauses when the page is hidden.
 - Without scripting the details simply show, with no cover. If the main script fails, a tap on the cover still turns it.
 - The song is `audio/o-rangrez.m4a` ("O Rangrez", flute cover by Panchajanya Dey, The Singing Flute), AAC 96 kbps,
   1:24 and looped, loaded only after the first reveal. Check you have permission before publishing it.

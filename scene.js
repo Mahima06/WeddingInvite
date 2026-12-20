@@ -88,7 +88,7 @@
     var k = rnd();
     return { x0: rnd() * W, y: top ? -20 - rnd() * 40 : rnd() * H, vy: 16 + rnd() * 18, amp: 10 + rnd() * 26,
       ph: rnd() * 6.3, rot: rnd() * 6.3, spin: (rnd() - 0.5) * 1.6, fs: 1 + rnd() * 1.8,
-      s: k < 0.35 ? spr.pR : k < 0.7 ? spr.pM : spr.pO, size: k < 0.35 ? 13 : 10 };
+      s: k < 0.35 ? spr.pR : k < 0.7 ? spr.pM : spr.pO, size: k < 0.35 ? 13 : 10, born: -9 };
   }
 
   // no hanging strand behind elements marked data-scene-avoid (the music button)
@@ -127,7 +127,7 @@
 
     placeStrands();
 
-    var np = W < 600 ? 16 : 26, nl = W < 600 ? 12 : 20;
+    var np = W < 600 ? 36 : 56, nl = W < 600 ? 12 : 20;
     petals = []; for (i = 0; i < np; i++) petals.push(newPetal(false));
     lights = []; for (i = 0; i < nl; i++) lights.push({ x: rnd() * W, y: TORAN_H + rnd() * (H - TORAN_H), r: 14 + rnd() * 18, ph: rnd() * 6.3, sp: 0.5 + rnd() * 1.1 });
   }
@@ -149,6 +149,7 @@
       p.y += p.vy * dt; p.rot += p.spin * dt;
       if (p.y > H + 20) { petals[i] = p = newPetal(true); }
       sx = 0.3 + 0.7 * Math.abs(Math.cos(t * p.fs + p.ph));
+      ctx.globalAlpha = 0.9 * Math.min(1, (t - p.born) / 0.9);
       ctx.save();
       ctx.translate(p.x0 + p.amp * Math.sin(t * 0.7 + p.ph), p.y); ctx.rotate(p.rot); ctx.scale(sx, 1);
       ctx.drawImage(p.s, -p.size / 2, -p.size / 2, p.size, p.size);
@@ -204,7 +205,8 @@
     if (bloom) return;
     bloom = true;
     // start them above the top edge, staggered, so they drift in rather than appear
-    if (!still) for (var i = 0; i < petals.length; i++) { petals[i] = newPetal(true); petals[i].y = -20 - rnd() * H * 0.9; }
+    // a shower across the upper part of the screen, each petal fading in so none pops into view
+    if (!still) for (var i = 0; i < petals.length; i++) { petals[i] = newPetal(true); petals[i].y = -20 + rnd() * H * 0.7; petals[i].born = t + rnd() * 1.2; }
     else draw(0);
   });
   onChange(mqStill, function (e) { still = c.hasAttribute("data-still") || e.matches; start(); });
