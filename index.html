@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Aryan &amp; Mahima | Save the date</title>
+<meta name="description" content="13-14 March 2027, Nagpur. Formal invitation to follow.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<!-- Replace https://aryan-mahima.vercel.app with the final URL before deploying -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aryan-mahima.vercel.app/">
+<meta property="og:title" content="Aryan &amp; Mahima | Save the date">
+<meta property="og:description" content="13-14 March 2027, Nagpur. Tap to add it to your calendar.">
+<meta property="og:image" content="https://aryan-mahima.vercel.app/og/og-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aryan &amp; Mahima | Save the date">
+<meta name="twitter:description" content="13-14 March 2027, Nagpur. Tap to add it to your calendar.">
+<meta name="twitter:image" content="https://aryan-mahima.vercel.app/og/og-v1.jpg">
+
+<style>
+:root{--bg:#F3F6F1;--ink:#1F2A44;--muted:#4A5672;--accent:#E0A100;--on-accent:#1F2A44;--line:#C9D2C4}
+@media (prefers-color-scheme:dark){:root{--bg:#141B2D;--ink:#EEF1F7;--muted:#AEB8CF;--accent:#F2B632;--on-accent:#141B2D;--line:#34405E}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ -webkit-text-size-adjust:100%;display:flex;justify-content:center;
+ padding:env(safe-area-inset-top) 20px env(safe-area-inset-bottom)}
+main{width:100%;max-width:420px;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px 0}
+.save{margin:6px 0 0;color:var(--muted);font-size:1rem}
+h1{font:400 clamp(2.2rem,11vw,3rem)/1.1 Georgia,"Times New Roman",serif;margin:0}
+.date{font-size:1.5rem;font-weight:600;margin:0}
+.city{margin:0;font-size:1.2rem}
+.note{margin:0;color:var(--muted);font-size:1rem}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;margin-top:10px;padding:12px 20px;
+ background:var(--accent);color:var(--on-accent);border-radius:14px;font-size:1.25rem;font-weight:700;text-decoration:none;
+ -webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.98)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.step{min-height:1.5em;margin:0;font-size:1rem;color:var(--muted)}
+.alt{font-size:.95rem;color:var(--muted);margin:2px 0 0}
+.alt a{color:var(--ink);display:inline-block;padding:10px 6px;text-decoration:underline}
+.hint{font-size:.95rem;color:var(--muted);margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;width:100%}
+.hint button{font:inherit;color:var(--ink);background:none;border:0;text-decoration:underline;padding:10px 6px;min-height:44px}
+body.inapp .hint{border-color:var(--accent);color:var(--ink);font-size:1.05rem;font-weight:600}
+@media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <p class="save">Save the date</p>
+  <h1>Aryan &amp; Mahima</h1>
+  <p class="date">13-14 March 2027</p>
+  <p class="city">Nagpur</p>
+  <p class="note">Formal invitation to follow</p>
+
+  <a id="add" class="btn" href="/aryan-mahima-wedding.ics">Add to my calendar</a>
+  <p id="step" class="step" aria-live="polite"></p>
+
+  <p class="alt">Or add with Google Calendar:
+    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Aryan%20-%20Mahima%20Wedding&amp;dates=20270313/20270315&amp;location=Nagpur&amp;details=Save%20the%20date!%20Formal%20invitation%20to%20follow.">Wedding</a>
+    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Book%20tickets%3A%20Aryan%20%26%20Mahima%27s%20wedding%20(13-14%20Mar)&amp;dates=20270110T094500/20270110T100000&amp;ctz=Asia/Kolkata&amp;location=Nagpur">Ticket reminder</a>
+  </p>
+
+  <p id="hint" class="hint">Button not working? Open this page in a full mobile browser
+    (tap the <b>&#8942;</b> or share icon). <button id="copy" type="button">Copy link</button></p>
+</main>
+<script>
+(function(){
+  var ua=navigator.userAgent||"";
+  var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  var android=/Android/.test(ua);
+  var inapp=/; wv\)|FBAN|FBAV|Instagram|WhatsApp/i.test(ua);
+  if(inapp)document.body.classList.add("inapp");
+
+  var step=document.getElementById("step");
+  document.getElementById("add").addEventListener("click",function(){
+    step.textContent=ios?"When your calendar opens, tap Add All."
+      :android?"Tap Open on the downloaded file, then Add."
+      :"Open the downloaded file to add both events.";
+  });
+
+  var copy=document.getElementById("copy");
+  copy.addEventListener("click",function(){
+    var done=function(){copy.textContent="Link copied"};
+    try{navigator.clipboard.writeText(location.origin+location.pathname).then(done,fallback)}catch(e){fallback()}
+    function fallback(){
+      var t=document.createElement("textarea");t.value=location.origin+location.pathname;
+      document.body.appendChild(t);t.select();
+      try{document.execCommand("copy");done()}catch(e){copy.textContent="Press and hold the address bar"}
+      document.body.removeChild(t);
+    }
+  });
+})();
+</script>
+</body>
+</html>

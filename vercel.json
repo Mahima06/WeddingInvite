@@ -1,0 +1,11 @@
+{
+  "headers": [
+    { "source": "/aryan-mahima-wedding.ics",
+      "headers": [
+        { "key": "Content-Type", "value": "text/calendar; charset=utf-8" },
+        { "key": "Content-Disposition", "value": "inline; filename=\"aryan-mahima-wedding.ics\"" },
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" } ] },
+    { "source": "/og/(.*)",
+      "headers": [ { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" } ] }
+  ]
+}
