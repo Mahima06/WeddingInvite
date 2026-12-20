@@ -24,6 +24,7 @@
 <meta name="twitter:description" content="13-14 March 2027, Nagpur. Tap to add it to your calendar.">
 <meta name="twitter:image" content="https://aryan-mahima.vercel.app/og/og-v2.jpg">
 
+<script>document.documentElement.className+=" js"</script>
 <link rel="preload" href="/fonts/am-display.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/img/couple.webp" as="image" type="image/webp">
 <style>
@@ -33,6 +34,8 @@
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: H, a ticket has many small fields; kept to names, route, dates and the countdown so the button still sits on the first screen */
 /* Hallmark · dropped https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Book%20tickets%3A%20Aryan%20%26%20Mahima%27s%20wedding%20(13-14%20Mar)&amp;dates=20270110T094500/20270110T100000&amp;ctz=Asia/Kolkata&amp;location=Nagpur · the 09:45 ticket reminder became an all-day event on 10 January, so its Google link now carries dates=20270110/20270111 */
 /* Hallmark · waive 80 · the toran, kalash, bells, lotus, rangoli, plane and barcode are drawn in code · the couple asked for wedding elements on a boarding pass, and no photograph exists yet */
+/* Hallmark · dismissed 23 · the large sindoor field is the face-down back of the boarding pass, shown only until the guest taps it, as the couple asked */
+/* Hallmark · dismissed 49 · the cover button carries aria-label "Open your boarding pass"; its visible words are the card itself, not a label to wrap */
 /* Hallmark · waive 82 · the split-flap tiles show one real number, the days left until 13 March · the couple asked for a split-flap countdown */
 
 /* ---------- tokens ---------- */
@@ -57,6 +60,7 @@
   --font-display:"AM Display",Georgia,serif;
   --font-body:"Archivo",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --shadow-pass:0 14px 22px var(--color-shadow);
+  --shadow-face:0 0 0 1px var(--color-rule),0 18px 30px -14px var(--color-shadow);
   --flip:70ms;
 }
 
@@ -86,24 +90,6 @@ svg{display:block}
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-sm);text-align:center;
   padding:calc(env(safe-area-inset-top) + 60px) calc(env(safe-area-inset-right) + var(--gutter)) calc(env(safe-area-inset-bottom) + var(--space-lg)) calc(env(safe-area-inset-left) + var(--gutter))}
 
-/* ---------- background music: a pill at the top right; hidden until the song file is found ---------- */
-.music{position:absolute;z-index:2;top:calc(env(safe-area-inset-top) + var(--space-2xs));right:calc(env(safe-area-inset-right) + var(--space-sm));
-  display:flex;align-items:center;gap:var(--space-xs);min-height:44px;padding:0 var(--space-md) 0 var(--space-sm);
-  border:var(--rule-hair) solid var(--color-gold);border-radius:var(--radius-pill);background:var(--color-paper-2);color:var(--color-ink);
-  font-size:var(--text-sm);font-weight:500;cursor:pointer;filter:drop-shadow(var(--shadow-pass));-webkit-tap-highlight-color:transparent;
-  transition:background-color var(--dur-micro) var(--ease-out),transform var(--dur-micro) var(--ease-out)}
-.music:hover{background:var(--color-paper-3)}
-.music:active{transform:scale(.96)}
-.music:disabled{opacity:.55;cursor:not-allowed}
-.music svg{width:18px;height:18px;flex:none}
-.music .note{fill:var(--color-accent)}
-.music .bars{display:none}
-.music .bar{fill:var(--color-accent);transform-box:fill-box;transform-origin:50% 100%;animation:eq .9s ease-in-out infinite alternate}
-.music .bar:nth-child(2){animation-delay:-.3s}.music .bar:nth-child(3){animation-delay:-.6s}
-.music[aria-pressed="true"] .note{display:none}
-.music[aria-pressed="true"] .bars{display:block}
-@keyframes eq{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
-
 /* ---------- the couple in the arch, standing just behind the pass ---------- */
 .hero{position:relative;z-index:0;height:clamp(130px,25svh,250px);aspect-ratio:4/5;flex:none;margin-bottom:calc(var(--space-xl) * -1)}
 .hero .window{position:absolute;left:8.75%;right:8.75%;top:9%;bottom:2%;overflow:hidden;border-radius:50% 50% 0 0/36% 36% 0 0}
@@ -126,7 +112,50 @@ svg{display:block}
 .k-red{fill:var(--color-accent)}.k-orange{fill:var(--color-marigold-2)}
 
 /* ---------- the boarding pass ---------- */
-.pass{position:relative;z-index:1;width:100%;text-align:left;filter:drop-shadow(0 0 1px var(--color-gold)) drop-shadow(var(--shadow-pass))}
+.pass{position:relative;z-index:1;width:100%;text-align:left;perspective:1400px}
+.pass-inner{position:relative;transform-style:preserve-3d}
+/* the guest holds the card and drags it over; on release it settles with a small overshoot */
+.pass-inner.settle{transition:transform .8s cubic-bezier(.22,1.28,.36,1)}
+.js .pass{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.js .pass-inner{cursor:grab;touch-action:pan-y;will-change:transform}
+.js .pass-inner.held{cursor:grabbing}
+.pass-inner:focus-visible{outline:3px solid var(--color-focus);outline-offset:6px;border-radius:var(--radius-pass)}
+/* until the first touch the card peeks over now and then, to show it can be turned */
+.js .pass.idle .pass-inner{animation:peek 4.8s ease-in-out 1.4s infinite}
+@keyframes peek{0%,58%,100%{transform:rotateY(0)}70%{transform:rotateY(-34deg) rotateZ(-1.5deg) scale(1.02)}82%{transform:rotateY(9deg)}91%{transform:rotateY(-3deg)}}
+.front{position:relative;border-radius:var(--radius-pass);box-shadow:var(--shadow-face);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+/* without script the details simply show; with script the pass starts face-down and flips over on tap */
+.cover{display:none}
+.js .front{transform:rotateY(180deg)}
+.js .pass.open .pass-inner{transform:rotateY(180deg)}
+.js .cover{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-sm);
+  width:100%;padding:clamp(84px,26%,108px) var(--space-lg) var(--space-lg);border:0;border-radius:var(--radius-pass);text-align:center;color:var(--color-accent-ink);font:inherit;
+  background:var(--color-accent);
+  box-shadow:var(--shadow-face);-webkit-backface-visibility:hidden;backface-visibility:hidden;-webkit-tap-highlight-color:transparent}
+.cover::before{content:"";position:absolute;inset:22px 10px;border:var(--rule-hair) solid var(--color-glow);border-radius:calc(var(--radius-pass) - 6px);opacity:.75;pointer-events:none}
+.cover::after{content:"";position:absolute;inset:6px 4px;pointer-events:none;
+  background:radial-gradient(circle at 5px 5px,var(--color-marigold) 0 4px,transparent 4.5px) 0 100%/10px 10px repeat-x,
+             radial-gradient(circle at 5px 5px,var(--color-marigold-2) 0 4px,transparent 4.5px) 5px 100%/10px 10px repeat-x}
+.cover-names{font-family:var(--font-display);font-size:clamp(1.75rem,8vw,2.25rem);line-height:1.05;letter-spacing:var(--tracking-display)}
+.medallion{width:clamp(96px,20svh,150px);height:clamp(96px,20svh,150px)}
+/* a marigold garland draped over the face-down pass */
+.garland{position:absolute;top:0;left:0;width:100%;height:auto;pointer-events:none}
+.g-m1{fill:var(--color-marigold)}.g-m2{fill:var(--color-marigold-2)}.g-leaf{fill:var(--color-leaf)}.g-leaf-2{fill:var(--color-leaf-2)}
+.g-thread{fill:none;stroke:var(--color-gold);stroke-width:1}.g-bud,.g-rose{fill:var(--color-rose-2)}.g-jas{fill:var(--color-jasmine)}
+.flip-hint{width:28px;height:28px;fill:none;stroke:var(--color-accent-ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+/* the small mute control in the pass header, shown once the music is playing */
+.sound{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:auto;border:0;border-radius:50%;
+  background:var(--color-accent);color:var(--color-accent-ink);cursor:pointer;transition:background-color var(--dur-micro) var(--ease-out)}
+.sound:hover{background:var(--color-accent-hover)}
+.sound:active{transform:scale(.94)}
+.sound:disabled{opacity:.55;cursor:not-allowed}
+.sound:focus-visible{outline:3px solid var(--color-glow);outline-offset:2px}
+.sound svg{width:22px;height:22px}
+.sound .wave,.sound .x{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.sound .spk{fill:currentColor}
+.sound .x{display:none}
+.sound[aria-pressed="false"] .wave{display:none}
+.sound[aria-pressed="false"] .x{display:inline}
 .pass-head{position:relative;display:flex;align-items:center;gap:var(--space-sm);padding:var(--space-sm) var(--space-md) var(--space-md);
   background:var(--color-accent);color:var(--color-accent-ink);border-radius:var(--radius-pass) var(--radius-pass) 0 0}
 /* a string of marigolds along the bottom edge of the header */
@@ -210,7 +239,7 @@ h1{font-family:var(--font-display);font-weight:var(--display-weight);font-size:c
 @media (max-height:660px){.hero{height:clamp(100px,17svh,120px)}}
 @media (max-height:640px){.page{padding-top:calc(env(safe-area-inset-top) + 52px)}}
 @media (max-height:630px){.hero{display:none}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.btn:active{transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.pass-inner{transition:none!important}.btn:active{transform:none}}
 </style>
 </head>
 <body>
@@ -221,26 +250,32 @@ h1{font-family:var(--font-display);font-weight:var(--display-weight);font-size:c
 </defs></svg>
 
 <main class="page">
-  <button id="music" class="music" type="button" aria-pressed="false" data-scene-avoid hidden>
-    <svg class="note" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3.2l9-2v10.6a2.6 2.6 0 1 1-1.6-2.4V4.5L8.6 5.8v7.9a2.6 2.6 0 1 1-1.6-2.4z"/></svg>
-    <svg class="bars" viewBox="0 0 18 18" aria-hidden="true"><rect class="bar" x="2" y="3" width="3.2" height="13" rx="1"/><rect class="bar" x="7.4" y="3" width="3.2" height="13" rx="1"/><rect class="bar" x="12.8" y="3" width="3.2" height="13" rx="1"/></svg>
-    <span id="music-label">Play music</span>
-  </button>
   <audio id="bgm" preload="none" loop data-src="/audio/bhageshri.m4a"></audio>
   <figure class="hero">
     <div class="window"><img class="couple" src="/img/couple.webp" width="540" height="599" alt="Aryan and Mahima in wedding garlands" fetchpriority="high" decoding="async"></div>
     <svg class="hero-arch" viewBox="0 0 160 200" preserveAspectRatio="none" aria-hidden="true">
-      <path class="line" stroke-width="1.5" vector-effect="non-scaling-stroke" d="M6 200V84a74 74 0 0 1 148 0v116"/>
-      <path class="cusp" stroke-width="1" vector-effect="non-scaling-stroke" d="M14 200V86A18.2 18.2 0 0 1 20.5 57.4A18.2 18.2 0 0 1 38.8 34.4A18.2 18.2 0 0 1 65.3 21.7A18.2 18.2 0 0 1 94.7 21.7A18.2 18.2 0 0 1 121.2 34.4A18.2 18.2 0 0 1 139.5 57.4A18.2 18.2 0 0 1 146 86V200"/>
+      <path class="line" stroke-width="1.5" d="M6 200V84a74 74 0 0 1 148 0v116"/>
+      <path class="cusp" stroke-width="1" d="M14 200V86A18.2 18.2 0 0 1 20.5 57.4A18.2 18.2 0 0 1 38.8 34.4A18.2 18.2 0 0 1 65.3 21.7A18.2 18.2 0 0 1 94.7 21.7A18.2 18.2 0 0 1 121.2 34.4A18.2 18.2 0 0 1 139.5 57.4A18.2 18.2 0 0 1 146 86V200"/>
       <use href="#lotus" x="66" y="0" width="28" height="15"/>
       <g class="strand"><path class="thread" d="M25 44V84"/><circle class="b1" cx="25" cy="52" r="3.6"/><circle class="b2" cx="25" cy="60" r="3.6"/><circle class="b3" cx="25" cy="68" r="3.6"/><circle class="b4" cx="25" cy="76" r="3.6"/><use href="#bell" x="20.5" y="80" width="9" height="12"/></g>
       <g class="strand r"><path class="thread" d="M135 44V84"/><circle class="b1" cx="135" cy="52" r="3.6"/><circle class="b2" cx="135" cy="60" r="3.6"/><circle class="b3" cx="135" cy="68" r="3.6"/><circle class="b4" cx="135" cy="76" r="3.6"/><use href="#bell" x="130.5" y="80" width="9" height="12"/></g>
     </svg>
   </figure>
 
-  <section class="pass" aria-labelledby="names">
+  <section class="pass" id="pass" aria-labelledby="names">
+  <div class="pass-inner">
+    <div id="cover" class="cover" onclick="document.getElementById('pass').classList.add('open');document.getElementById('front').removeAttribute('aria-hidden')">
+      <svg class="garland" viewBox="0 0 350 112" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><path class="g-leaf" d="M0 0Q5 9 0 19Q-5 9 0 0Z" transform="translate(12.0 16.0) rotate(35)"/><path class="g-leaf-2" d="M0 0Q5 9 0 19Q-5 9 0 0Z" transform="translate(17.0 16.0) rotate(-20)"/><path class="g-leaf" d="M0 0Q5 9 0 19Q-5 9 0 0Z" transform="translate(338.0 16.0) rotate(-35)"/><path class="g-leaf-2" d="M0 0Q5 9 0 19Q-5 9 0 0Z" transform="translate(333.0 16.0) rotate(20)"/><path class="g-leaf" d="M0 0Q5 9 0 19Q-5 9 0 0Z" transform="translate(166.6 94.0) rotate(40)"/><path class="g-leaf-2" d="M0 0Q5 9 0 19Q-5 9 0 0Z" transform="translate(178.6 94.0) rotate(-40)"/><path class="g-thread" d="M14 16 V94"/><circle class="g-m1" cx="14.0" cy="28.0" r="5.4"/><circle class="g-m2" cx="14.0" cy="28.0" r="2.4"/><circle class="g-m2" cx="14.0" cy="39.0" r="5.4"/><circle class="g-m1" cx="14.0" cy="39.0" r="2.4"/><circle class="g-m1" cx="14.0" cy="50.0" r="5.4"/><circle class="g-m2" cx="14.0" cy="50.0" r="2.4"/><circle class="g-m2" cx="14.0" cy="61.0" r="5.4"/><circle class="g-m1" cx="14.0" cy="61.0" r="2.4"/><circle class="g-m1" cx="14.0" cy="72.0" r="5.4"/><circle class="g-m2" cx="14.0" cy="72.0" r="2.4"/><circle class="g-m2" cx="14.0" cy="83.0" r="5.4"/><circle class="g-m1" cx="14.0" cy="83.0" r="2.4"/><circle class="g-bud" cx="14" cy="100" r="3.6"/><path class="g-thread" d="M336 16 V94"/><circle class="g-m1" cx="336.0" cy="28.0" r="5.4"/><circle class="g-m2" cx="336.0" cy="28.0" r="2.4"/><circle class="g-m2" cx="336.0" cy="39.0" r="5.4"/><circle class="g-m1" cx="336.0" cy="39.0" r="2.4"/><circle class="g-m1" cx="336.0" cy="50.0" r="5.4"/><circle class="g-m2" cx="336.0" cy="50.0" r="2.4"/><circle class="g-m2" cx="336.0" cy="61.0" r="5.4"/><circle class="g-m1" cx="336.0" cy="61.0" r="2.4"/><circle class="g-m1" cx="336.0" cy="72.0" r="5.4"/><circle class="g-m2" cx="336.0" cy="72.0" r="2.4"/><circle class="g-m2" cx="336.0" cy="83.0" r="5.4"/><circle class="g-m1" cx="336.0" cy="83.0" r="2.4"/><circle class="g-bud" cx="336" cy="100" r="3.6"/><circle class="g-m1" cx="14.0" cy="16.0" r="6.2"/><circle class="g-m2" cx="14.0" cy="16.0" r="2.8"/><circle class="g-m1" cx="21.7" cy="23.1" r="6.2"/><circle class="g-m2" cx="21.7" cy="23.1" r="2.8"/><circle class="g-m1" cx="29.8" cy="30.2" r="6.2"/><circle class="g-m2" cx="29.8" cy="30.2" r="2.8"/><circle class="g-m1" cx="38.0" cy="37.0" r="6.2"/><circle class="g-m2" cx="38.0" cy="37.0" r="2.8"/><circle class="g-m2" cx="46.4" cy="43.5" r="6.2"/><circle class="g-m1" cx="46.4" cy="43.5" r="2.8"/><circle class="g-m2" cx="54.9" cy="49.7" r="6.2"/><circle class="g-m1" cx="54.9" cy="49.7" r="2.8"/><circle class="g-m2" cx="63.6" cy="55.6" r="6.2"/><circle class="g-m1" cx="63.6" cy="55.6" r="2.8"/><circle class="g-m2" cx="72.6" cy="61.3" r="6.2"/><circle class="g-m1" cx="72.6" cy="61.3" r="2.8"/><circle class="g-m1" cx="81.8" cy="66.5" r="6.2"/><circle class="g-m2" cx="81.8" cy="66.5" r="2.8"/><circle class="g-m1" cx="91.1" cy="71.4" r="6.2"/><circle class="g-m2" cx="91.1" cy="71.4" r="2.8"/><circle class="g-m1" cx="100.8" cy="75.8" r="6.2"/><circle class="g-m2" cx="100.8" cy="75.8" r="2.8"/><circle class="g-m1" cx="110.6" cy="79.8" r="6.2"/><circle class="g-m2" cx="110.6" cy="79.8" r="2.8"/><circle class="g-m2" cx="120.6" cy="83.3" r="6.2"/><circle class="g-m1" cx="120.6" cy="83.3" r="2.8"/><circle class="g-m2" cx="130.7" cy="86.3" r="6.2"/><circle class="g-m1" cx="130.7" cy="86.3" r="2.8"/><circle class="g-m2" cx="141.0" cy="88.6" r="6.2"/><circle class="g-m1" cx="141.0" cy="88.6" r="2.8"/><circle class="g-m2" cx="151.5" cy="90.4" r="6.2"/><circle class="g-m1" cx="151.5" cy="90.4" r="2.8"/><circle class="g-m1" cx="162.0" cy="91.5" r="6.2"/><circle class="g-m2" cx="162.0" cy="91.5" r="2.8"/><circle class="g-m1" cx="172.6" cy="92.0" r="6.2"/><circle class="g-m2" cx="172.6" cy="92.0" r="2.8"/><circle class="g-m1" cx="183.2" cy="91.8" r="6.2"/><circle class="g-m2" cx="183.2" cy="91.8" r="2.8"/><circle class="g-m1" cx="193.8" cy="91.0" r="6.2"/><circle class="g-m2" cx="193.8" cy="91.0" r="2.8"/><circle class="g-m2" cx="204.3" cy="89.5" r="6.2"/><circle class="g-m1" cx="204.3" cy="89.5" r="2.8"/><circle class="g-m2" cx="214.6" cy="87.4" r="6.2"/><circle class="g-m1" cx="214.6" cy="87.4" r="2.8"/><circle class="g-m2" cx="224.9" cy="84.7" r="6.2"/><circle class="g-m1" cx="224.9" cy="84.7" r="2.8"/><circle class="g-m2" cx="235.1" cy="81.4" r="6.2"/><circle class="g-m1" cx="235.1" cy="81.4" r="2.8"/><circle class="g-m1" cx="244.9" cy="77.7" r="6.2"/><circle class="g-m2" cx="244.9" cy="77.7" r="2.8"/><circle class="g-m1" cx="254.5" cy="73.5" r="6.2"/><circle class="g-m2" cx="254.5" cy="73.5" r="2.8"/><circle class="g-m1" cx="264.0" cy="68.8" r="6.2"/><circle class="g-m2" cx="264.0" cy="68.8" r="2.8"/><circle class="g-m1" cx="273.4" cy="63.6" r="6.2"/><circle class="g-m2" cx="273.4" cy="63.6" r="2.8"/><circle class="g-m2" cx="282.4" cy="58.2" r="6.2"/><circle class="g-m1" cx="282.4" cy="58.2" r="2.8"/><circle class="g-m2" cx="291.2" cy="52.4" r="6.2"/><circle class="g-m1" cx="291.2" cy="52.4" r="2.8"/><circle class="g-m2" cx="299.9" cy="46.2" r="6.2"/><circle class="g-m1" cx="299.9" cy="46.2" r="2.8"/><circle class="g-m2" cx="308.3" cy="39.9" r="6.2"/><circle class="g-m1" cx="308.3" cy="39.9" r="2.8"/><circle class="g-m1" cx="316.5" cy="33.3" r="6.2"/><circle class="g-m2" cx="316.5" cy="33.3" r="2.8"/><circle class="g-m1" cx="324.6" cy="26.4" r="6.2"/><circle class="g-m2" cx="324.6" cy="26.4" r="2.8"/><circle class="g-m1" cx="332.5" cy="19.3" r="6.2"/><circle class="g-m2" cx="332.5" cy="19.3" r="2.8"/><circle class="g-jas" cx="163.6" cy="101.0" r="3.4"/><circle class="g-jas" cx="181.6" cy="101.0" r="3.4"/><circle class="g-rose" cx="172.6" cy="104.0" r="5"/></svg>
+      <svg class="medallion" viewBox="-104 -104 208 208" aria-hidden="true"><circle class="rg-rose" r="3" transform="rotate(0.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(9.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(18.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(27.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(36.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(45.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(54.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(63.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(72.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(81.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(90.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(99.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(108.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(117.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(126.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(135.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(144.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(153.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(162.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(171.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(180.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(189.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(198.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(207.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(216.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(225.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(234.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(243.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(252.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(261.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(270.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(279.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(288.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(297.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(306.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(315.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(324.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(333.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(342.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(351.0) translate(98 0)"/><circle class="rg-m2" r="4.2" transform="rotate(5.6) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(16.9) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(28.1) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(39.4) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(50.6) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(61.9) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(73.1) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(84.3) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(95.6) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(106.8) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(118.1) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(129.3) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(140.6) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(151.8) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(163.1) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(174.3) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(185.6) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(196.8) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(208.1) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(219.3) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(230.6) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(241.8) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(253.1) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(264.4) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(275.6) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(286.9) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(298.1) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(309.4) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(320.6) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(331.9) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(343.1) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(354.4) translate(86 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(0.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(15.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(30.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(45.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(60.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(75.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(90.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(105.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(120.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(135.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(150.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(165.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(180.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(195.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(210.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(225.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(240.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(255.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(270.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(285.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(300.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(315.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(330.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(345.0) translate(70 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(11.2) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(33.8) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(56.2) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(78.8) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(101.2) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(123.8) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(146.2) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(168.8) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(191.2) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(213.8) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(236.2) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(258.8) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(281.2) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(303.8) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(326.2) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(348.8) translate(55 0)"/><circle class="rg-m1" r="6.5" transform="rotate(0.0) translate(40 0)"/><circle class="rg-m1" r="6.5" transform="rotate(30.0) translate(40 0)"/><circle class="rg-m1" r="6.5" transform="rotate(60.0) translate(40 0)"/><circle class="rg-m1" r="6.5" transform="rotate(90.0) translate(40 0)"/><circle class="rg-m1" r="6.5" transform="rotate(120.0) translate(40 0)"/><circle class="rg-m1" r="6.5" transform="rotate(150.0) translate(40 0)"/><circle class="rg-m1" r="6.5" transform="rotate(180.0) translate(40 0)"/><circle class="rg-m1" r="6.5" transform="rotate(210.0) translate(40 0)"/><circle class="rg-m1" r="6.5" transform="rotate(240.0) translate(40 0)"/><circle class="rg-m1" r="6.5" transform="rotate(270.0) translate(40 0)"/><circle class="rg-m1" r="6.5" transform="rotate(300.0) translate(40 0)"/><circle class="rg-m1" r="6.5" transform="rotate(330.0) translate(40 0)"/><ellipse class="rg-rose" rx="8" ry="4.6" transform="rotate(22.5) translate(24 0)"/><ellipse class="rg-rose" rx="8" ry="4.6" transform="rotate(67.5) translate(24 0)"/><ellipse class="rg-rose" rx="8" ry="4.6" transform="rotate(112.5) translate(24 0)"/><ellipse class="rg-rose" rx="8" ry="4.6" transform="rotate(157.5) translate(24 0)"/><ellipse class="rg-rose" rx="8" ry="4.6" transform="rotate(202.5) translate(24 0)"/><ellipse class="rg-rose" rx="8" ry="4.6" transform="rotate(247.5) translate(24 0)"/><ellipse class="rg-rose" rx="8" ry="4.6" transform="rotate(292.5) translate(24 0)"/><ellipse class="rg-rose" rx="8" ry="4.6" transform="rotate(337.5) translate(24 0)"/><circle class="rg-m2" r="11"/><circle class="rg-m1" r="7"/><circle class="rg-jas" r="3"/></svg>
+      <span class="cover-names">Aryan &amp; Mahima</span>
+      <svg class="flip-hint" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>
+    </div>
+    <div class="face front" id="front">
     <div class="pass-head">
       <p class="std">Save the Date</p>
+      <button id="sound" class="sound" type="button" aria-pressed="true" aria-label="Music on, tap to mute" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3 9h4l5-4v14l-5-4H3z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+      </button>
     </div>
 
     <div class="pass-body">
@@ -272,6 +307,8 @@ h1{font-family:var(--font-display);font-weight:var(--display-weight);font-size:c
       </div>
       <svg class="barcode" viewBox="0 0 151.5 26" preserveAspectRatio="none" aria-hidden="true"><rect x="0" width="2" height="26"/><rect x="3" width="2" height="26"/><rect x="7.5" width="1" height="26"/><rect x="9.5" width="3" height="26"/><rect x="14" width="2.5" height="26"/><rect x="17.5" width="3" height="26"/><rect x="23" width="3" height="26"/><rect x="27" width="1.5" height="26"/><rect x="30.5" width="2" height="26"/><rect x="33.5" width="2.5" height="26"/><rect x="37" width="1" height="26"/><rect x="40.5" width="2" height="26"/><rect x="45" width="1" height="26"/><rect x="47" width="1" height="26"/><rect x="50.5" width="1" height="26"/><rect x="53" width="2" height="26"/><rect x="57.5" width="3" height="26"/><rect x="61.5" width="1.5" height="26"/><rect x="64" width="1" height="26"/><rect x="67.5" width="3" height="26"/><rect x="72.5" width="1" height="26"/><rect x="74.5" width="2.5" height="26"/><rect x="78" width="3" height="26"/><rect x="83.5" width="3" height="26"/><rect x="89" width="3" height="26"/><rect x="93.5" width="2" height="26"/><rect x="96.5" width="1" height="26"/><rect x="99" width="1" height="26"/><rect x="102" width="1.5" height="26"/><rect x="105.5" width="2.5" height="26"/><rect x="110.5" width="2" height="26"/><rect x="114" width="3" height="26"/><rect x="118.5" width="2" height="26"/><rect x="121.5" width="3" height="26"/><rect x="126.5" width="3" height="26"/><rect x="130.5" width="1" height="26"/><rect x="133" width="2" height="26"/><rect x="137.5" width="2" height="26"/><rect x="141" width="1" height="26"/><rect x="144" width="1" height="26"/><rect x="147" width="3" height="26"/></svg>
     </div>
+    </div>
+  </div>
   </section>
 
   <p class="invite">Invitation to follow.</p>
@@ -364,7 +401,9 @@ h1{font-family:var(--font-display);font-weight:var(--display-weight);font-size:c
     try{navigator.clipboard.writeText(url).then(done,fallback)}catch(e){fallback()}
   });
 
-  // split-flap "Boarding in N days", counted on India time so every guest sees the same number
+  // split-flap "Boarding in N days", counted on India time so every guest sees the same number.
+  // The tiles are built now and start flipping when the pass is opened.
+  var startBoard=function(){};
   (function(){
     var now=new Date(),ist=new Date(now.getTime()+(330+now.getTimezoneOffset())*60000);
     var days=Math.round((Date.UTC(2027,2,13)-Date.UTC(ist.getFullYear(),ist.getMonth(),ist.getDate()))/864e5);
@@ -385,8 +424,8 @@ h1{font-family:var(--font-display);font-weight:var(--display-weight);font-size:c
       tile.innerHTML=half("t",start)+half("b",start)+half("ft",start)+half("fb",start);
       flaps.appendChild(tile);
       if(calm)return;
-      var steps=7+i*3,cur=+start,k=0;
-      setTimeout(function next(){
+      var steps=7+i*3,cur=+start,k=0,run=startBoard;
+      startBoard=function(){run();setTimeout(function next(){
         if(k>=steps&&String(cur)===target)return;
         var to=k>=steps-1?+target:(cur+1)%10;
         set(tile,"t",to);set(tile,"fb",to);set(tile,"ft",cur);set(tile,"b",cur);
@@ -394,24 +433,86 @@ h1{font-family:var(--font-display);font-weight:var(--display-weight);font-size:c
         setTimeout(function(){set(tile,"b",to);set(tile,"ft",to);tile.classList.remove("go")},FLIP*2);
         cur=to;k++;
         setTimeout(next,FLIP*2+40);
-      },400+i*120);
+      },i*120)};
     });
   })();
 
-  // background music: shown only when the song file exists; it plays only after the guest taps (phones block autoplay)
+  // the pass starts face-down. The guest holds it and drags it over (a tap also turns it); it can be turned back.
+  // The first time the details face up: the countdown runs, the music starts (a touch is what lets phones play sound), petals begin to fall.
   (function(){
-    var btn=$("music"),bgm=$("bgm"),label=$("music-label"),src=bgm&&bgm.getAttribute("data-src"),want=false;
-    if(!btn||!bgm||!src||!window.fetch)return;
-    fetch(src,{method:"HEAD"}).then(function(r){if(!r.ok)return;btn.hidden=false;try{document.dispatchEvent(new Event("scene:layout"))}catch(e){}},function(){});
-    function ui(on){btn.setAttribute("aria-pressed",String(on));label.textContent=on?"Pause music":"Play music"}
-    btn.addEventListener("click",function(){
-      if(!bgm.src)bgm.src=src;
-      if(bgm.paused){want=true;var p=bgm.play();if(p&&p.catch)p.catch(function(){want=false;ui(false)})}
-      else{want=false;bgm.pause()}
+    var pass=$("pass"),inner=pass&&pass.querySelector(".pass-inner"),cover=$("cover"),front=$("front"),sound=$("sound"),bgm=$("bgm"),src=bgm&&bgm.getAttribute("data-src"),want=false;
+    var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(!pass||!inner||!cover||!front)return;
+    cover.removeAttribute("onclick");
+    var angle=0,side=0,revealed=false,drag=null;
+    function ui(on){if(!sound)return;sound.setAttribute("aria-pressed",String(on));sound.setAttribute("aria-label",on?"Music on, tap to mute":"Music off, tap to play")}
+    function play(){if(!bgm||!src)return;if(!bgm.src)bgm.src=src;want=true;var p=bgm.play();if(p&&p.catch)p.catch(function(){want=false})}
+    pass.classList.add("idle");
+    inner.setAttribute("role","button");inner.tabIndex=0;
+    function faces(){
+      var up=side===1;
+      front.setAttribute("aria-hidden",String(!up));if("inert" in front)front.inert=!up;
+      cover.setAttribute("aria-hidden",String(up));
+      inner.setAttribute("aria-label",up?"Turn the boarding pass back over":"Turn the boarding pass over");
+    }
+    faces();
+    function show(a,held,dx,w){
+      var tilt=held?Math.max(-4,Math.min(4,(dx||0)/(w||1)*7)):0;
+      inner.style.transform="rotateY("+a+"deg)"+(held?" rotateZ("+tilt.toFixed(2)+"deg) scale(1.04)":"");
+    }
+    function reveal(){
+      if(revealed)return;revealed=true;
+      play();
+      setTimeout(startBoard,calm?0:300);
+      try{document.dispatchEvent(new Event("scene:bloom"))}catch(e){}
+    }
+    function settle(target){
+      inner.classList.remove("held");inner.classList.add("settle");
+      angle=target;show(angle,false);
+      side=Math.abs(Math.round(target/180))%2;faces();
+      if(side===1)reveal();
+    }
+    inner.addEventListener("transitionend",function(e){
+      if(e.propertyName!=="transform"||drag)return;
+      inner.classList.remove("settle");
+      angle=((angle%360)+360)%360;show(angle,false);
     });
-    bgm.addEventListener("play",function(){ui(true)});
+    function turn(){pass.classList.remove("idle");settle(Math.round(angle/180)*180+180)}
+    inner.addEventListener("pointerdown",function(e){
+      if(e.button>0||e.target.closest("button,a"))return;
+      pass.classList.remove("idle");
+      inner.classList.remove("settle");
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY,a:angle,moved:false,vx:0,lx:e.clientX,lt:e.timeStamp};
+      inner.classList.add("held");show(angle,true,0,1);
+    });
+    inner.addEventListener("pointermove",function(e){
+      if(!drag||e.pointerId!==drag.id)return;
+      var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+      if(!drag.moved){
+        if(Math.abs(dx)<6&&Math.abs(dy)<6)return;
+        if(Math.abs(dy)>Math.abs(dx)){drag=null;inner.classList.remove("held");show(angle,false);return}
+        drag.moved=true;try{inner.setPointerCapture(e.pointerId)}catch(err){}
+      }
+      var w=inner.offsetWidth,dt=e.timeStamp-drag.lt;
+      if(dt>0){drag.vx=(e.clientX-drag.lx)/dt;drag.lx=e.clientX;drag.lt=e.timeStamp}
+      angle=drag.a+dx/w*190;show(angle,true,dx,w);
+    });
+    function release(e){
+      if(!drag||(e&&e.pointerId!==drag.id))return;
+      var d=drag;drag=null;
+      if(!d.moved){settle(Math.round(d.a/180)*180+180);return}
+      // a flick carries it over, but one release never turns more than one side from where the drag began
+      var base=Math.round(d.a/180)*180,flung=angle+Math.max(-1.5,Math.min(1.5,d.vx))*110;
+      settle(Math.max(base-180,Math.min(base+180,Math.round(flung/180)*180)));
+    }
+    inner.addEventListener("pointerup",release);
+    inner.addEventListener("pointercancel",function(e){if(drag&&e.pointerId===drag.id){drag=null;settle(Math.round(angle/180)*180)}});
+    inner.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();turn()}});
+    if(!bgm||!sound)return;
+    sound.addEventListener("click",function(){if(bgm.paused)play();else{want=false;bgm.pause()}});
+    bgm.addEventListener("play",function(){sound.hidden=false;ui(true)});
     bgm.addEventListener("pause",function(){ui(false)});
-    bgm.addEventListener("error",function(){want=false;btn.hidden=true});
+    bgm.addEventListener("error",function(){want=false;sound.hidden=true});
     // stop when the guest leaves the page, carry on when they come back
     document.addEventListener("visibilitychange",function(){
       if(document.hidden){if(!bgm.paused)bgm.pause()}
@@ -424,6 +525,6 @@ h1{font-family:var(--font-display);font-weight:var(--display-weight);font-size:c
   syncGoogleStep();
 })();
 </script>
-<script src="/scene.js" defer></script>
+<script src="/scene.js?v=3" defer></script>
 </body>
 </html>

@@ -28,13 +28,16 @@ One static page (`index.html`, CSS and JS inline), one calendar file, no backend
 - The split-flap "Boarding in N days" on the stub counts the days to 13 March (India time). It hides itself after 14 March.
 - The arch, strands, kalash, lotus and petal rangoli are inline SVG in `index.html`; their colours come from the CSS tokens.
 
-## Background music
-- A "Play music" button sits at the top right. It only appears when `audio/bhageshri.m4a` exists, and the song only
-  downloads when a guest taps it (phones never allow music to start by itself). It loops, and pauses when the guest leaves the page.
-- **Rights first:** "Bhageshri" by Janapriyan Levine is a copyrighted recording. Get the artist's permission or a licence
-  that covers playing it on a public website before adding it.
-- Add it as AAC so every phone can play it: `afconvert -f m4af -d aac@44100 -b 96000 <your file> audio/bhageshri.m4a`
-  (about 0.7 MB per minute). A 1 to 2 minute excerpt that loops keeps it light.
+## Turning the pass over, and the music
+- The boarding pass starts face-down: a sindoor cover with a draped marigold garland, a petal medallion and the couple's names.
+  Until the first touch it "peeks" over now and then, to show it can be turned.
+- The guest holds the card and drags it sideways: it lifts, tilts and follows the finger, then settles with a small overshoot.
+  A quick tap or Enter/Space also turns it. It can be turned back the same way.
+- The first time the details face up: the split-flap countdown runs, the music starts (a touch is what lets phones play sound),
+  and the petals start falling. A small speaker icon in the pass header mutes and unmutes; music pauses when the page is hidden.
+- Without scripting the details simply show, with no cover. If the main script fails, a tap on the cover still turns it.
+- The song is `audio/bhageshri.m4a` ("Bhageshri" by Janapriyan Levine, used with permission), AAC 96 kbps, loaded only after the flip.
+  To replace it: `afconvert -f m4af -d aac@44100 -b 96000 <your file> audio/bhageshri.m4a`.
 - `tools/serve.py` answers byte-range requests, so the song also plays on an iPhone during local testing.
 
 ## Calendar file rules

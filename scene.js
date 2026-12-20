@@ -9,6 +9,8 @@
   var ctx = c.getContext("2d");
   var mqStill = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : null;
   var still = c.hasAttribute("data-still") || !!(mqStill && mqStill.matches);
+  // petals wait until the page says "scene:bloom" (the boarding pass details are revealed); a still frame shows them at once
+  var bloom = c.hasAttribute("data-still") || c.hasAttribute("data-bloom");
   var D = Math.min(window.devicePixelRatio || 1, 2);
   var W = 0, H = 0, TORAN_H = 44, col = {}, spr = {}, toran = null, anchors = [], strands = [], mids = [], petals = [], lights = [];
   var t = 0, last = 0, raf = 0, rnd = Math.random;
@@ -142,7 +144,7 @@
     }
 
     ctx.globalAlpha = 0.9;
-    for (i = 0; i < petals.length; i++) {
+    for (i = 0; bloom && i < petals.length; i++) {
       p = petals[i];
       p.y += p.vy * dt; p.rot += p.spin * dt;
       if (p.y > H + 20) { petals[i] = p = newPetal(true); }
@@ -198,6 +200,13 @@
   document.addEventListener("visibilitychange", function () { if (!document.hidden) start(); });
   // the page tells us when something to keep clear of appears (the music button shows once its file is found)
   document.addEventListener("scene:layout", function () { placeStrands(); if (still) draw(0); });
+  document.addEventListener("scene:bloom", function () {
+    if (bloom) return;
+    bloom = true;
+    // start them above the top edge, staggered, so they drift in rather than appear
+    if (!still) for (var i = 0; i < petals.length; i++) { petals[i] = newPetal(true); petals[i].y = -20 - rnd() * H * 0.9; }
+    else draw(0);
+  });
   onChange(mqStill, function (e) { still = c.hasAttribute("data-still") || e.matches; start(); });
 
   makeSprites(); build(); start();
