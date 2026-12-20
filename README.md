@@ -13,14 +13,29 @@ One static page (`index.html`, CSS and JS inline), one calendar file, no backend
   "Step 2: add the ticket reminder". Samsung users also get a link to the `.ics` file.
 - **In-app browsers** (WhatsApp on Android, Instagram, Facebook): a small hint appears with "Open in Chrome" (Android) or
   "Open in Safari" steps (iPhone), plus Copy link. Normal browsers never see it.
-- **Language:** English, हिंदी, मराठी. It remembers the guest's choice, else follows the phone's language, else English.
-  The Hindi and Marathi texts are in the `T` object at the bottom of `index.html`. Have a native speaker check them.
+- **English only, phones only.** The page is one phone-width column (it shows centred on a computer).
+  The Hindi/Marathi switch was removed for now; it is in commit 83020fb if you want it back, and its fonts are still in `fonts/`.
 
 ## The wedding look
-- `scene.js` draws the live background on one canvas: the marigold toran with swaying strands, twinkling lights and falling petals.
+- The page is a boarding pass on a plain warm-cream background: a sindoor header with a marigold edge,
+  "Your home" to NAG (Nagpur), the dates, a tear line, and a stub with the countdown between two painted clay kalash.
+- The couple's portrait (`img/couple.webp`, background and white outline removed) stands in the arch, between two marigold
+  strands, just behind the pass.
+  On screens 630px tall or less it steps aside so the button stays on the first screen.
+- `scene.js` draws the live background on one canvas: the marigold toran with swaying strands and jasmine strings,
+  twinkling lights and falling petals.
   It pauses when the tab is hidden and shows a still frame for guests who turn off motion. About 3 KB gzipped.
-- The split-flap board under the names counts the days to 13 March (India time). It hides itself after 14 March.
-- The arch, diyas, bells, lotus and card corners are inline SVG in `index.html`; their colours come from the CSS tokens.
+- The split-flap "Boarding in N days" on the stub counts the days to 13 March (India time). It hides itself after 14 March.
+- The arch, strands, kalash, lotus and petal rangoli are inline SVG in `index.html`; their colours come from the CSS tokens.
+
+## Background music
+- A "Play music" button sits at the top right. It only appears when `audio/bhageshri.m4a` exists, and the song only
+  downloads when a guest taps it (phones never allow music to start by itself). It loops, and pauses when the guest leaves the page.
+- **Rights first:** "Bhageshri" by Janapriyan Levine is a copyrighted recording. Get the artist's permission or a licence
+  that covers playing it on a public website before adding it.
+- Add it as AAC so every phone can play it: `afconvert -f m4af -d aac@44100 -b 96000 <your file> audio/bhageshri.m4a`
+  (about 0.7 MB per minute). A 1 to 2 minute excerpt that loops keeps it light.
+- `tools/serve.py` answers byte-range requests, so the song also plays on an iPhone during local testing.
 
 ## Calendar file rules
 - Never change the UIDs: guests would get duplicate events. `tools/check-ics.sh` fails if they change.
@@ -31,6 +46,7 @@ One static page (`index.html`, CSS and JS inline), one calendar file, no backend
   Outlook uses its own all-day reminder.
 
 ## Fonts
+(The two Devanagari fonts are unused while the page is English only.)
 Self-hosted in `fonts/`, trimmed to the letters this page uses (see `fonts/LICENSE.md`).
 The Hindi and Marathi fonts only contain the heading words ("Save the Date", names, date, city).
 **If you change those words, re-make the fonts** (needs `brew install fonttools`, and the original fonts from github.com/google/fonts):
@@ -41,12 +57,12 @@ pyftsubset TiroDevanagariHindi-Regular.ttf --text="तारीख़ याद 
 
 (same for Marathi with `TiroDevanagariMarathi-Regular.ttf`, the Marathi words and `fonts/tiro-deva-marathi.woff`).
 
-## When the photo arrives
-1. Crop it to 4:5 portrait (600×750), save as `img/photo-600.jpg` under 80 KB.
-2. In `index.html`, put `<img src="/img/photo-600.jpg" width="600" height="750" alt="Aryan and Mahima" fetchpriority="high">`
-   as the first thing inside `<figure class="arch">`. The monogram hides itself.
-3. Make `og/og-v3.html` (copy v2, add the photo), run `tools/make-og.sh 3`, point `og:image` and `twitter:image` at
-   `og-v3.jpg`, and share the link as `/?v=3`.
+## Changing the couple photo
+1. Use a picture with the background already removed (transparent PNG or WebP).
+2. Keep the top part (head to waist), 540px wide, saved as WebP under about 80 KB, at `img/couple.webp`.
+   If its size changes, update `width`/`height` on the `<img class="couple">` in `index.html`.
+3. If guests have already received the link, re-make the preview as a new version (`og/og-v3.html`, `tools/make-og.sh 3`),
+   point `og:image` and `twitter:image` at `og-v3.jpg`, and share the link as `/?v=3`.
 
 ## Deploy (paused for now)
 1. Create the Vercel project (Framework: Other, no build command, output = root) and note the `*.vercel.app` name.

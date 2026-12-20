@@ -10,10 +10,17 @@
   var mqStill = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : null;
   var still = c.hasAttribute("data-still") || !!(mqStill && mqStill.matches);
   var D = Math.min(window.devicePixelRatio || 1, 2);
-  var W = 0, H = 0, TORAN_H = 44, col = {}, spr = {}, toran = null, anchors = [], strands = [], petals = [], lights = [];
+  var W = 0, H = 0, TORAN_H = 44, col = {}, spr = {}, toran = null, anchors = [], strands = [], mids = [], petals = [], lights = [];
   var t = 0, last = 0, raf = 0, rnd = Math.random;
 
   function token(n) { return getComputedStyle(document.documentElement).getPropertyValue("--color-" + n).trim(); }
+  // flower order along the swags and down the strands: "a" is the first flower kind, "b" the second
+  var pat = { swag: "ba", strand: "ba" };
+  function order(name, fallback) {
+    var v = getComputedStyle(document.documentElement).getPropertyValue("--toran-" + name).replace(/[^ab]/g, "");
+    return v || fallback;
+  }
+  function pick(p, k) { return p.charAt(k % p.length) === "a" ? spr.f1 : spr.f2; }
   function sprite(size, draw) {
     var s = document.createElement("canvas");
     s.width = s.height = Math.ceil(size * D);
@@ -51,9 +58,10 @@
   }
 
   function makeSprites() {
-    ["marigold", "marigold-2", "rose", "leaf", "gold", "glow"].forEach(function (k) { col[k] = token(k); });
-    spr.f1 = sprite(14, function (g, s) { flower(g, s, col.marigold, col["marigold-2"]); });
-    spr.f2 = sprite(14, function (g, s) { flower(g, s, col["marigold-2"], col.marigold); });
+    ["marigold", "marigold-2", "rose", "leaf", "gold", "glow", "jasmine", "jasmine-2", "toran-a", "toran-a2", "toran-b", "toran-b2"].forEach(function (k) { col[k] = token(k); });
+    // the toran's two flower kinds (marigold by default); each falls back to marigold if its token is missing
+    spr.f1 = sprite(14, function (g, s) { flower(g, s, col["toran-a"] || col.marigold, col["toran-a2"] || col["marigold-2"]); });
+    spr.f2 = sprite(14, function (g, s) { flower(g, s, col["toran-b"] || col["marigold-2"], col["toran-b2"] || col.marigold); });
     spr.pM = sprite(10, function (g, s) { petal(g, s, col.marigold, 0.45); });
     spr.pO = sprite(10, function (g, s) { petal(g, s, col["marigold-2"], 0.45); });
     spr.pR = sprite(13, function (g, s) { petal(g, s, col.rose, 0.7); });
@@ -63,6 +71,15 @@
       g.fillStyle = gr; g.fillRect(0, 0, s, s);
     });
     spr.bell = sprite(12, bell);
+    pat.swag = order("swag", "ba"); pat.strand = order("strand", "ba");
+    // a jasmine (mogra) flower: five white petals and a warm heart
+    spr.jas = sprite(9, function (g, s) {
+      g.translate(s / 2, s / 2);
+      for (var i = 0; i < 5; i++) { g.save(); g.rotate(i * Math.PI * 2 / 5); g.beginPath(); g.ellipse(0, -s * 0.24, s * 0.16, s * 0.27, 0, 0, Math.PI * 2);
+        g.fillStyle = col.jasmine; g.fill(); g.lineWidth = 0.5; g.strokeStyle = col["jasmine-2"]; g.stroke(); g.restore(); }
+      circle(g, 0, 0, s * 0.12, col.glow);
+    });
+    spr.bud = sprite(8, function (g, s) { circle(g, s / 2, s / 2, s * 0.36, col.rose); });
   }
 
   function newPetal(top) {
@@ -70,6 +87,15 @@
     return { x0: rnd() * W, y: top ? -20 - rnd() * 40 : rnd() * H, vy: 16 + rnd() * 18, amp: 10 + rnd() * 26,
       ph: rnd() * 6.3, rot: rnd() * 6.3, spin: (rnd() - 0.5) * 1.6, fs: 1 + rnd() * 1.8,
       s: k < 0.35 ? spr.pR : k < 0.7 ? spr.pM : spr.pO, size: k < 0.35 ? 13 : 10 };
+  }
+
+  // no hanging strand behind elements marked data-scene-avoid (the music button)
+  function placeStrands() {
+    var avoid = [].slice.call(document.querySelectorAll("[data-scene-avoid]")).filter(function (el) { return !el.hidden; })
+      .map(function (el) { return el.getBoundingClientRect(); });
+    strands = anchors.filter(function (x, j) {
+      return j > 0 && j < anchors.length - 1 && !avoid.some(function (r) { return x > r.left - 10 && x < r.right + 10; });
+    });
   }
 
   function build() {
@@ -90,15 +116,14 @@
       for (k = 0; k <= steps; k++) {
         var u = k / steps, x = (1 - u) * (1 - u) * a + 2 * (1 - u) * u * m + u * u * b;
         var y = (1 - u) * (1 - u) * 5 + 2 * (1 - u) * u * (5 + 2 * sag) + u * u * 5;
-        g.drawImage(k % 2 ? spr.f1 : spr.f2, x - 7, y - 7, 14, 14);
+        g.drawImage(pick(pat.swag, k), x - 7, y - 7, 14, 14);
       }
     }
 
-    // no hanging strand behind elements marked data-scene-avoid (the language switch)
-    var avoid = [].slice.call(document.querySelectorAll("[data-scene-avoid]")).map(function (el) { return el.getBoundingClientRect(); });
-    strands = anchors.filter(function (x, j) {
-      return j > 0 && j < anchors.length - 1 && !avoid.some(function (r) { return x > r.left - 10 && x < r.right + 10; });
-    });
+    // jasmine strings hang from the lowest point of every swag
+    mids = []; for (i = 0; i < n; i++) mids.push((anchors[i] + anchors[i + 1]) / 2);
+
+    placeStrands();
 
     var np = W < 600 ? 16 : 26, nl = W < 600 ? 12 : 20;
     petals = []; for (i = 0; i < np; i++) petals.push(newPetal(false));
@@ -134,8 +159,17 @@
       ctx.save();
       ctx.translate(strands[i], 4);
       ctx.rotate(0.06 * Math.sin(t * 1.1 + i * 1.7));
-      for (k = 0; k < 5; k++) ctx.drawImage(k % 2 ? spr.f1 : spr.f2, -6, 10 + k * 10, 12, 12);
+      for (k = 0; k < 5; k++) ctx.drawImage(pick(pat.strand, k), -6, 10 + k * 10, 12, 12);
       ctx.drawImage(spr.bell, -5, 62, 10, 10);
+      ctx.restore();
+    }
+    // jasmine strings with a rose bud at the end, swinging a little slower than the marigolds
+    for (i = 0; i < mids.length; i++) {
+      ctx.save();
+      ctx.translate(mids[i], 22);
+      ctx.rotate(0.07 * Math.sin(t * 0.9 + i * 2.3));
+      for (k = 0; k < 4; k++) ctx.drawImage(spr.jas, -4.5, 3 + k * 7, 9, 9);
+      ctx.drawImage(spr.bud, -4, 31, 8, 8);
       ctx.restore();
     }
     ctx.drawImage(toran, 0, 0, W, TORAN_H);
@@ -162,6 +196,8 @@
     }, 150);
   });
   document.addEventListener("visibilitychange", function () { if (!document.hidden) start(); });
+  // the page tells us when something to keep clear of appears (the music button shows once its file is found)
+  document.addEventListener("scene:layout", function () { placeStrands(); if (still) draw(0); });
   onChange(mqStill, function (e) { still = c.hasAttribute("data-still") || e.matches; start(); });
 
   makeSprites(); build(); start();

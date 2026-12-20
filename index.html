@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
-<meta name="theme-color" content="#f6e9d5">
+<meta name="theme-color" content="#f4e4cb">
 <title>Aryan &amp; Mahima | Save the date</title>
 <meta name="description" content="13-14 March 2027, Nagpur. Formal invitation to follow.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -25,47 +25,43 @@
 <meta name="twitter:image" content="https://aryan-mahima.vercel.app/og/og-v2.jpg">
 
 <link rel="preload" href="/fonts/am-display.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/img/couple.webp" as="image" type="image/webp">
 <style>
-/* Hallmark · shape: Single screen, the date and place boxed · genre: editorial · theme: Solstice (deal: manual) · redesign: full
- * hero: Stage, the arch over the names on phones, split arch and type from 768px · nav: the language switch only · footer: none · imagery: a live canvas (marigold toran, lights, petals) and the A & M monogram in the photo slot · signature: Save the Date in sindoor red over the names, the cusped arch with diyas and bells, and a split-flap days-to-go board · solstice: long-light only, no dark mode by the couple's choice
+/* Hallmark · shape: Single screen, a wedding boarding pass · genre: editorial · theme: Solstice (deal: manual) · redesign: full
+ * hero: Stage, the arch over a boarding pass, phone only by the couple's choice · nav: none · footer: none · imagery: the couple's illustrated portrait in the arch, a live canvas (marigold toran with jasmine, lights, petals) · signature: the couple in the cusped arch with marigold strands, over a boarding pass to NAG with a sindoor header, a marigold edge, a tear line and a split-flap stub · solstice: long-light only
  * axes: light/high-contrast-serif/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, cream and serif alone could be any invitation; the sindoor button, the haldi-gold arch and the three-language switch make it this wedding */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: H, a ticket has many small fields; kept to names, route, dates and the countdown so the button still sits on the first screen */
 /* Hallmark · dropped https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Book%20tickets%3A%20Aryan%20%26%20Mahima%27s%20wedding%20(13-14%20Mar)&amp;dates=20270110T094500/20270110T100000&amp;ctz=Asia/Kolkata&amp;location=Nagpur · the 09:45 ticket reminder became an all-day event on 10 January, so its Google link now carries dates=20270110/20270111 */
-
-/* Hallmark · waive 80 · the toran, diyas, bells and lotus are drawn in code · the couple asked for wedding elements and a live background, and no photograph exists yet */
+/* Hallmark · waive 80 · the toran, kalash, bells, lotus, rangoli, plane and barcode are drawn in code · the couple asked for wedding elements on a boarding pass, and no photograph exists yet */
 /* Hallmark · waive 82 · the split-flap tiles show one real number, the days left until 13 March · the couple asked for a split-flap countdown */
 
 /* ---------- tokens ---------- */
 /* single-theme policy: light only, by the couple's choice. No .dark companion on purpose; color-scheme stops browsers from auto-darkening. */
 :root{
   color-scheme:light only;
-  --space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;
+  --space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:40px;
   --text-xs:.8125rem;--text-sm:.9375rem;--text-md:1.0625rem;--text-lg:1.25rem;
-  --text-display:clamp(2.25rem,10vw,3.5rem);
-  --ease-out:cubic-bezier(.16,1,.3,1);--dur-micro:120ms;--dur-short:150ms;
-  --container:960px;--gutter:20px;
-  --radius-pill:999px;--rule-hair:1px;--rule-bar:2px;
-  --tracking-display:-.005em;--display-weight:400;
+  --ease-out:cubic-bezier(.16,1,.3,1);--dur-micro:120ms;
+  --container:420px;--gutter:20px;
+  --radius-pill:999px;--radius-pass:16px;--rule-hair:1px;--rule-bar:2px;
+  --tracking-display:-.02em;--display-weight:400;
 
-  --color-paper:#f6e9d5;--color-paper-2:#fbf4e6;--color-paper-3:#ecd8b6;
+  --color-paper:#f4e4cb;--color-paper-2:#fffdf8;--color-paper-3:#f3e6cc;--color-on-bg:#6a4630;
   --color-ink:#3a1e0e;--color-ink-2:#523525;--color-muted:#78553c;--color-rule:#e0c69f;
-  --color-accent:#c9212e;--color-accent-hover:#b00921;--color-accent-ink:#fbf4e6;--color-focus:#c9212e;--color-std:#c9212e;
-  --color-gold:#de9c31;
-  --color-marigold:#f4a62a;--color-marigold-2:#e2711d;--color-rose:#c8324b;--color-leaf:#5b7f3a;--color-glow:#f7c768;
-  --color-flap:#3a1e0e;--color-flap-2:#4a2816;--color-flap-ink:#fbf4e6;--color-shadow:rgba(58,30,14,.22);
+  --color-accent:#c9212e;--color-accent-hover:#b00921;--color-accent-ink:#fbf4e6;--color-focus:#c9212e;
+  --color-gold:#de9c31;--color-coconut:#8a5a2e;--color-clay:#f6ead2;--color-clay-2:#e9d7b0;--color-clay-line:#b5783a;
+  --color-marigold:#f4a62a;--color-marigold-2:#e2711d;--color-rose:#c8324b;--color-rose-2:#8f1a33;--color-leaf:#5b7f3a;--color-leaf-2:#3f5f28;--color-glow:#f7c768;
+  --color-jasmine:#fffcf3;--color-jasmine-2:#e9dcbc;
+  --color-flap:#3a1e0e;--color-flap-2:#4a2816;--color-flap-ink:#fffdf8;--color-shadow:rgba(58,30,14,.36);
 
-  --font-deva:"AM Deva Hindi";
-  --font-display:"AM Display",var(--font-deva),Georgia,"Kohinoor Devanagari","Noto Serif Devanagari",serif;
-  --font-body:"Archivo",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Kohinoor Devanagari","Noto Sans Devanagari",sans-serif;
-  --shadow-card:0 22px 40px -26px var(--color-shadow),0 2px 0 var(--color-paper-3);
+  --font-display:"AM Display",Georgia,serif;
+  --font-body:"Archivo",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --shadow-pass:0 14px 22px var(--color-shadow);
   --flip:70ms;
 }
-:root:lang(mr){--font-deva:"AM Deva Marathi"}
 
 @font-face{font-family:"AM Display";src:url(/fonts/am-display.woff) format("woff");font-weight:400;font-display:swap}
 @font-face{font-family:"Archivo";src:url(/fonts/archivo.woff) format("woff");font-weight:400 600;font-display:swap}
-@font-face{font-family:"AM Deva Hindi";src:url(/fonts/tiro-deva-hindi.woff) format("woff");font-display:swap;unicode-range:U+0900-097F,U+200C-200D,U+25CC}
-@font-face{font-family:"AM Deva Marathi";src:url(/fonts/tiro-deva-marathi.woff) format("woff");font-display:swap;unicode-range:U+0900-097F,U+200C-200D,U+25CC}
 
 /* ---------- base ---------- */
 *,*::before,*::after{box-sizing:border-box}
@@ -73,59 +69,101 @@ html,body{overflow-x:clip}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-color:var(--color-muted) var(--color-paper)}
 ::selection{background:var(--color-rule);color:var(--color-ink)}
 body{margin:0;background:var(--color-paper);color:var(--color-ink-2);font-family:var(--font-body);font-size:var(--text-md);line-height:1.5;-webkit-font-smoothing:antialiased}
-h1,p,dl,dd,figure{margin:0}
+h1,p,figure{margin:0}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em}
 button{font:inherit;color:inherit}
 svg{display:block}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--color-focus);outline-offset:3px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* ---------- page ---------- */
+/* ---------- page: one phone-width column ---------- */
 #scene{position:fixed;top:0;left:0;z-index:0;pointer-events:none}
+.rangoli{width:200px;height:200px;margin-top:var(--space-lg)}
+.rg-m1{fill:var(--color-marigold)}.rg-m2{fill:var(--color-marigold-2)}.rg-rose{fill:var(--color-rose)}.rg-jas{fill:var(--color-jasmine);stroke:var(--color-jasmine-2);stroke-width:.5}.rg-leaf{fill:var(--color-leaf)}
 .sprites{position:absolute;width:0;height:0;overflow:hidden}
-.page{position:relative;z-index:1;width:100%;max-width:var(--container);margin-inline:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
-  padding:calc(env(safe-area-inset-top) + 56px) calc(env(safe-area-inset-right) + var(--gutter)) calc(env(safe-area-inset-bottom) + var(--space-lg)) calc(env(safe-area-inset-left) + var(--gutter))}
+.page{position:relative;z-index:1;width:100%;max-width:var(--container);margin-inline:auto;min-height:100vh;min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-sm);text-align:center;
+  padding:calc(env(safe-area-inset-top) + 60px) calc(env(safe-area-inset-right) + var(--gutter)) calc(env(safe-area-inset-bottom) + var(--space-lg)) calc(env(safe-area-inset-left) + var(--gutter))}
 
-.langs{position:absolute;z-index:2;top:calc(env(safe-area-inset-top) + var(--space-2xs));right:calc(env(safe-area-inset-right) + var(--space-sm));display:flex;gap:0;padding:0 var(--space-2xs);
-  background:var(--color-paper-2);border:var(--rule-hair) solid var(--color-gold);border-radius:var(--radius-pill);box-shadow:var(--shadow-card)}
-.langs button{min-height:44px;min-width:44px;padding:0 var(--space-sm);border:0;background:none;cursor:pointer;
-  font-size:var(--text-sm);font-weight:500;color:var(--color-muted);text-decoration:underline 2px transparent;text-underline-offset:.4em;
-  transition:color var(--dur-micro) var(--ease-out),text-decoration-color var(--dur-micro) var(--ease-out)}
-.langs button:hover{color:var(--color-ink)}
-.langs button[aria-pressed="true"]{color:var(--color-ink);text-decoration-color:var(--color-gold)}
+/* ---------- background music: a pill at the top right; hidden until the song file is found ---------- */
+.music{position:absolute;z-index:2;top:calc(env(safe-area-inset-top) + var(--space-2xs));right:calc(env(safe-area-inset-right) + var(--space-sm));
+  display:flex;align-items:center;gap:var(--space-xs);min-height:44px;padding:0 var(--space-md) 0 var(--space-sm);
+  border:var(--rule-hair) solid var(--color-gold);border-radius:var(--radius-pill);background:var(--color-paper-2);color:var(--color-ink);
+  font-size:var(--text-sm);font-weight:500;cursor:pointer;filter:drop-shadow(var(--shadow-pass));-webkit-tap-highlight-color:transparent;
+  transition:background-color var(--dur-micro) var(--ease-out),transform var(--dur-micro) var(--ease-out)}
+.music:hover{background:var(--color-paper-3)}
+.music:active{transform:scale(.96)}
+.music:disabled{opacity:.55;cursor:not-allowed}
+.music svg{width:18px;height:18px;flex:none}
+.music .note{fill:var(--color-accent)}
+.music .bars{display:none}
+.music .bar{fill:var(--color-accent);transform-box:fill-box;transform-origin:50% 100%;animation:eq .9s ease-in-out infinite alternate}
+.music .bar:nth-child(2){animation-delay:-.3s}.music .bar:nth-child(3){animation-delay:-.6s}
+.music[aria-pressed="true"] .note{display:none}
+.music[aria-pressed="true"] .bars{display:block}
+@keyframes eq{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
 
-.stage{flex:1;width:100%;max-width:var(--container);margin-inline:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-sm);text-align:center;padding-block:var(--space-xs)}
-
-/* the arch: monogram now, photo later (a photo as the first child replaces the monogram) */
-.arch{position:relative;width:clamp(76px,13svh,160px);aspect-ratio:4/5;color:var(--color-ink)}
-.arch>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50% 50% 0 0/40% 40% 0 0;
-  outline:var(--rule-hair) solid var(--color-rule);outline-offset:-1px;filter:sepia(.2) saturate(.95)}
-.arch:has(>img)>svg{display:none}
-.arch .line{fill:none;stroke:var(--color-gold)}
-.arch .sill{fill:none;stroke:var(--color-ink)}
-.arch .mono{font-family:var(--font-display);fill:var(--color-ink)}
-.arch .amp{fill:var(--color-accent)}
-.arch .cusp{fill:none;stroke:var(--color-gold)}
-.arch .thread{fill:none;stroke:var(--color-gold);stroke-width:.8}
-.arch .m1{fill:var(--color-marigold)}.arch .m2{fill:var(--color-marigold-2)}
+/* ---------- the couple in the arch, standing just behind the pass ---------- */
+.hero{position:relative;z-index:0;height:clamp(130px,25svh,250px);aspect-ratio:4/5;flex:none;margin-bottom:calc(var(--space-xl) * -1)}
+.hero .window{position:absolute;left:8.75%;right:8.75%;top:9%;bottom:2%;overflow:hidden;border-radius:50% 50% 0 0/36% 36% 0 0}
+.hero .couple{position:absolute;left:1%;bottom:0;width:98%;height:auto;max-width:none}
+.thread{fill:none;stroke:var(--color-gold);stroke-width:.8}
+.b1,.b3{fill:var(--color-marigold)}.b2,.b4{fill:var(--color-marigold-2)}
 .bell-f{fill:var(--color-gold);stroke:var(--color-gold)}.bell-s{fill:none;stroke:var(--color-gold)}
-.arch .strand{transform-box:fill-box;transform-origin:50% 0;animation:swing 3.4s ease-in-out infinite alternate}
-.arch .strand.r{animation-delay:-1.7s}
-.arch .bowl{fill:var(--color-marigold-2)}.arch .rim{fill:none;stroke:var(--color-gold);stroke-width:1.2}
-.arch .flame{fill:var(--color-marigold);transform-box:fill-box;transform-origin:50% 100%;animation:flicker 1.6s ease-in-out infinite}
-.arch .flame.in{fill:var(--color-glow)}
-.arch .diya.r .flame{animation-delay:-.7s}
-.arch .halo{animation:breathe 2.4s ease-in-out infinite alternate}
-.g0{stop-color:var(--color-glow);stop-opacity:.9}.g1{stop-color:var(--color-glow);stop-opacity:0}
+.strand{transform-box:fill-box;transform-origin:50% 0;animation:swing 3.4s ease-in-out infinite alternate}
+.strand.r{animation-delay:-1.7s}
 @keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
-@keyframes flicker{0%,100%{transform:scale(1,1);opacity:1}35%{transform:scale(.9,1.1)}65%{transform:scale(1.06,.93);opacity:.85}}
-@keyframes breathe{from{opacity:.5}to{opacity:1}}
-
-/* lotus (arch finial and divider) */
+.hero-arch{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.line,.cusp{fill:none;stroke:var(--color-gold)}
 .lotus-p{fill:var(--color-paper-2);stroke:var(--color-gold);stroke-width:1}.lotus-c{fill:var(--color-marigold);stroke:var(--color-marigold-2);stroke-width:1}.lotus-b{fill:none;stroke:var(--color-gold);stroke-width:1.2}
 
+/* painted clay kalash on the ticket stub: coconut, mango leaves, red and green bands, a lotus */
+.k-leaf{fill:var(--color-leaf)}.k-leaf-2{fill:var(--color-leaf-2)}
+.k-nut{fill:var(--color-coconut)}.k-tilak{fill:none;stroke:var(--color-accent);stroke-width:2.4;stroke-linecap:round}
+.k-clay{fill:var(--color-clay)}.k-clay-2{fill:var(--color-clay-2)}.k-line{stroke:var(--color-clay-line);stroke-width:1}
+.k-band-r{fill:none;stroke:var(--color-accent);stroke-width:2.6}.k-band-g{fill:none;stroke:var(--color-leaf-2);stroke-width:1.4}
+.k-red{fill:var(--color-accent)}.k-orange{fill:var(--color-marigold-2)}
+
+/* ---------- the boarding pass ---------- */
+.pass{position:relative;z-index:1;width:100%;text-align:left;filter:drop-shadow(0 0 1px var(--color-gold)) drop-shadow(var(--shadow-pass))}
+.pass-head{position:relative;display:flex;align-items:center;gap:var(--space-sm);padding:var(--space-sm) var(--space-md) var(--space-md);
+  background:var(--color-accent);color:var(--color-accent-ink);border-radius:var(--radius-pass) var(--radius-pass) 0 0}
+/* a string of marigolds along the bottom edge of the header */
+.pass-head::after{content:"";position:absolute;left:var(--space-2xs);right:var(--space-2xs);bottom:-5px;height:10px;
+  background:radial-gradient(circle at 5px 5px,var(--color-marigold) 0 4px,transparent 4.5px) 0 0/10px 10px repeat-x,
+             radial-gradient(circle at 5px 5px,var(--color-marigold-2) 0 4px,transparent 4.5px) 5px 0/10px 10px repeat-x}
+.std{font-family:var(--font-display);font-size:1.625rem;line-height:1.05;letter-spacing:var(--tracking-display)}
+
+.pass-body{display:flex;flex-direction:column;gap:var(--space-sm);padding:var(--space-md) var(--space-lg) var(--space-sm);background:var(--color-paper-2)}
+.lbl{font-size:var(--text-xs);font-weight:500;color:var(--color-on-bg);line-height:1.3}
+h1{font-family:var(--font-display);font-weight:var(--display-weight);font-size:clamp(1.875rem,8.5vw,2.375rem);line-height:1.05;letter-spacing:var(--tracking-display);
+  color:var(--color-ink);font-synthesis:none;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+.route{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:var(--space-xs)}
+.to{text-align:right}
+.home{font-family:var(--font-display);font-size:1.125rem;line-height:1.2;color:var(--color-ink);white-space:nowrap}
+.code{font-family:var(--font-display);font-size:2.75rem;line-height:1;color:var(--color-ink);letter-spacing:.01em}
+.city{font-size:var(--text-sm);color:var(--color-ink-2);line-height:1.3}
+.flight{width:76px;height:30px;margin-bottom:var(--space-md)}
+.flight .arc{fill:none;stroke:var(--color-gold);stroke-width:1.4;stroke-dasharray:3 3}
+.flight .dot{fill:var(--color-marigold-2)}
+.flight .plane{fill:var(--color-ink)}
+.date{font-family:var(--font-display);font-size:1.375rem;line-height:1.2;color:var(--color-ink);font-variant-numeric:lining-nums}
+
+/* the tear line: a dashed rule with a half-circle bite out of each side */
+.tear{position:relative;height:24px;background:var(--color-paper-2);
+  -webkit-mask:radial-gradient(circle at 0 50%,transparent 11px,var(--color-ink) 11.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 11px,var(--color-ink) 11.5px) right/51% 100% no-repeat;
+          mask:radial-gradient(circle at 0 50%,transparent 11px,var(--color-ink) 11.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 11px,var(--color-ink) 11.5px) right/51% 100% no-repeat}
+.tear::before{content:"";position:absolute;left:var(--space-lg);right:var(--space-lg);top:50%;border-top:var(--rule-bar) dashed var(--color-rule)}
+
+.stub{display:flex;flex-direction:column;align-items:center;gap:var(--space-xs);padding:var(--space-xs) var(--space-md) var(--space-md);
+  background:var(--color-paper-2);border-radius:0 0 var(--radius-pass) var(--radius-pass)}
+.stub-row{display:flex;align-items:center;justify-content:center;gap:var(--space-sm);width:100%}
+.stub .kalash{width:30px;height:43px;flex:none}
+.barcode{width:150px;height:14px;fill:var(--color-ink);opacity:.8}
+
 /* split-flap days-to-go board */
-.countdown{display:flex;align-items:center;gap:var(--space-sm);color:var(--color-ink-2);font-weight:500}
+.countdown{display:flex;align-items:center;gap:var(--space-xs);color:var(--color-ink-2);font-weight:500;font-size:var(--text-sm);white-space:nowrap;font-variant-numeric:tabular-nums}
 .flaps{display:flex;gap:var(--space-2xs)}
 .flap{position:relative;display:block;width:1.2em;height:1.5em;font-family:var(--font-display);font-size:1.75rem;line-height:1.5em;color:var(--color-flap-ink);background:var(--color-flap);perspective:240px;border-radius:5px;box-shadow:0 6px 12px -8px var(--color-shadow)}
 .flap .h{position:absolute;left:0;right:0;height:50%;overflow:hidden;text-align:center;background:var(--color-flap);backface-visibility:hidden}
@@ -140,25 +178,10 @@ svg{display:block}
 .flap.go .fb{animation:flap-bottom var(--flip) ease-out var(--flip) forwards}
 @keyframes flap-top{to{transform:rotateX(-90deg)}}
 @keyframes flap-bottom{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
-.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-h1{font-family:var(--font-display);font-weight:var(--display-weight);font-size:var(--text-display);line-height:1.02;letter-spacing:var(--tracking-display);
-  color:var(--color-ink);font-synthesis:none;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+.invite{font-size:var(--text-sm);color:var(--color-on-bg)}
 
-.copy{display:flex;flex-direction:column;align-items:center;gap:var(--space-md);width:100%;max-width:420px}
-
-/* Save the Date headline */
-.std{font-family:var(--font-display);font-size:clamp(1.875rem,8.5vw,2.75rem);line-height:1.05;letter-spacing:var(--tracking-display);color:var(--color-std);text-wrap:balance}
-/* the date and place, boxed: double gold hairline, a lotus on the top edge */
-.when{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--space-2xs);margin-top:var(--space-sm);padding:var(--space-lg) var(--space-xl) var(--space-sm);
-  background:var(--color-paper-2);border:var(--rule-hair) solid var(--color-gold);box-shadow:var(--shadow-card);text-align:center}
-.when::before{content:"";position:absolute;inset:4px;border:var(--rule-hair) solid var(--color-gold);opacity:.6;pointer-events:none}
-.when .crest{position:absolute;top:-12px;left:50%;width:48px;height:22px;margin-left:calc(var(--space-lg) * -1);padding:0 var(--space-2xs);background:linear-gradient(transparent 0 50%,var(--color-paper-2) 50% 100%)}
-.date{font-family:var(--font-display);font-size:clamp(1.375rem,6vw,1.75rem);line-height:1.15;color:var(--color-ink);font-variant-numeric:lining-nums}
-.city{font-family:var(--font-display);font-size:var(--text-lg);line-height:1.2;color:var(--color-ink-2)}
-.invite{font-size:var(--text-sm);color:var(--color-muted);text-wrap:balance}
-
-/* the one action */
+/* ---------- the one action ---------- */
 .actions{display:flex;flex-direction:column;align-items:center;gap:var(--space-xs);width:100%}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;padding:var(--space-sm) var(--space-lg);
   border:0;border-radius:var(--radius-pill);background:var(--color-accent);color:var(--color-accent-ink);
@@ -167,127 +190,118 @@ h1{font-family:var(--font-display);font-weight:var(--display-weight);font-size:v
 .btn:hover{background:var(--color-accent-hover)}
 .btn:active{transform:scale(.98)}
 .btn:focus-visible{outline-offset:4px}
-.note{font-size:var(--text-sm);color:var(--color-muted);text-wrap:balance}
+.note{font-size:var(--text-sm);color:var(--color-on-bg);text-wrap:balance}
 .step{min-height:1.5em;font-size:var(--text-md);font-weight:600;color:var(--color-ink)}
 .step:empty{min-height:0}
-.alt{font-size:var(--text-sm);color:var(--color-muted)}
+.alt{font-size:var(--text-sm);color:var(--color-on-bg)}
 .alt a{display:inline-block;padding:var(--space-sm) var(--space-xs);color:var(--color-ink);text-decoration-color:var(--color-gold);transition:text-decoration-color var(--dur-micro) var(--ease-out)}
 .alt a:hover{text-decoration-color:var(--color-accent);text-decoration-thickness:2px}
 
 /* in-app browser hint: hidden unless the script finds an in-app browser */
-.hint{width:100%;padding:var(--space-sm) var(--space-md);border:var(--rule-hair) solid var(--color-gold);font-size:var(--text-sm);color:var(--color-ink);text-align:center}
+.hint{width:100%;padding:var(--space-sm) var(--space-md);border:var(--rule-hair) solid var(--color-gold);font-size:var(--text-sm);color:var(--color-ink)}
 .hint p+p{margin-top:var(--space-2xs)}
 .hint a,.hint button{display:inline-block;min-height:44px;padding:var(--space-sm) var(--space-xs);border:0;background:none;color:var(--color-ink);font-weight:600;
   text-decoration:underline;text-decoration-color:var(--color-gold);cursor:pointer;transition:text-decoration-color var(--dur-micro) var(--ease-out)}
 .hint a:hover,.hint button:hover{text-decoration-color:var(--color-accent);text-decoration-thickness:2px}
 .btn[aria-disabled="true"],.alt a[aria-disabled="true"],.hint a[aria-disabled="true"],button:disabled{opacity:.55;cursor:not-allowed;pointer-events:none}
 
-/* ---------- tablet and desktop ---------- */
-@media (min-width:768px){
-  :root{--gutter:40px;--text-display:clamp(3rem,5vw,4.5rem)}
-  .stage{flex-direction:row;justify-content:center;gap:var(--space-2xl);text-align:left}
-  .arch{width:min(34vw,300px);flex:none}
-  .copy,.actions{align-items:flex-start}
-  .copy{max-width:440px}
-}
+/* short phones: the couple shrinks, then steps aside, so the button stays on the first screen */
+@media (max-height:700px){.hero{height:clamp(104px,19svh,136px);margin-bottom:-32px}.pass-body{gap:var(--space-xs);padding-top:var(--space-sm)}.stub{padding-bottom:var(--space-sm)}}
+@media (max-height:660px){.hero{height:clamp(100px,17svh,120px)}}
+@media (max-height:640px){.page{padding-top:calc(env(safe-area-inset-top) + 52px)}}
+@media (max-height:630px){.hero{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.btn:active{transform:none}}
 </style>
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
 <svg class="sprites" aria-hidden="true" focusable="false"><defs>
-  <symbol id="lotus" viewBox="0 0 48 26"><path class="lotus-p" d="M24 22C16 22 8 19 4 13C11 12 18 15 24 22ZM24 22C32 22 40 19 44 13C37 12 30 15 24 22Z"/><path class="lotus-p" d="M24 21C18 19 13 13 12 6C18 8 22 13 24 21ZM24 21C30 19 35 13 36 6C30 8 26 13 24 21Z"/><path class="lotus-c" d="M24 1C28 7 28 15 24 21C20 15 20 7 24 1Z"/><path class="lotus-b" d="M14 25H34"/></symbol>
   <symbol id="bell" viewBox="0 0 12 16"><path class="bell-f" d="M6 0V3.5M2 12C2 6.5 3.5 3.5 6 3.5S10 6.5 10 12Z" stroke-width=".8"/><path class="bell-s" d="M1 12H11" stroke-width="1.4"/><circle class="bell-f" cx="6" cy="14.2" r="1.3"/></symbol>
+  <symbol id="lotus" viewBox="0 0 48 26"><path class="lotus-p" d="M24 22C16 22 8 19 4 13C11 12 18 15 24 22ZM24 22C32 22 40 19 44 13C37 12 30 15 24 22Z"/><path class="lotus-p" d="M24 21C18 19 13 13 12 6C18 8 22 13 24 21ZM24 21C30 19 35 13 36 6C30 8 26 13 24 21Z"/><path class="lotus-c" d="M24 1C28 7 28 15 24 21C20 15 20 7 24 1Z"/><path class="lotus-b" d="M14 25H34"/></symbol>
 </defs></svg>
-<div class="page">
-  <nav class="langs" aria-label="Language" data-scene-avoid>
-    <button type="button" data-lang="en" aria-pressed="true" lang="en">English</button>
-    <button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिंदी</button>
-    <button type="button" data-lang="mr" aria-pressed="false" lang="mr">मराठी</button>
-  </nav>
 
-  <main class="stage">
-    <figure class="arch" data-slot="photo">
-      <!-- Photo later: put <img src="/img/photo-600.jpg" width="600" height="750" alt="Aryan and Mahima" fetchpriority="high"> here, first inside the figure. -->
-      <svg viewBox="0 0 160 200" role="img" aria-labelledby="mono-t">
-        <title id="mono-t">Aryan and Mahima monogram</title>
-        <defs><radialGradient id="glow-g"><stop offset="0" class="g0"/><stop offset="1" class="g1"/></radialGradient></defs>
-        <path class="line" stroke-width="1.5" d="M6 194V84a74 74 0 0 1 148 0v110"/>
-        <path class="cusp" stroke-width=".9" d="M14 194V86A18.2 18.2 0 0 1 20.5 57.4A18.2 18.2 0 0 1 38.8 34.4A18.2 18.2 0 0 1 65.3 21.7A18.2 18.2 0 0 1 94.7 21.7A18.2 18.2 0 0 1 121.2 34.4A18.2 18.2 0 0 1 139.5 57.4A18.2 18.2 0 0 1 146 86V194"/>
-        <use href="#lotus" x="66" y="0" width="28" height="15"/>
-        <g class="strand"><path class="thread" d="M44 30V66"/><circle class="m1" cx="44" cy="42" r="4"/><circle class="m2" cx="44" cy="51" r="4"/><circle class="m1" cx="44" cy="60" r="4"/><use href="#bell" x="39" y="64" width="10" height="13"/></g>
-        <g class="strand r"><path class="thread" d="M116 30V66"/><circle class="m2" cx="116" cy="42" r="4"/><circle class="m1" cx="116" cy="51" r="4"/><circle class="m2" cx="116" cy="60" r="4"/><use href="#bell" x="111" y="64" width="10" height="13"/></g>
-        <g class="diya" transform="translate(16 166)"><circle class="halo" cx="16" cy="8" r="13" fill="url(#glow-g)"/><path class="flame" d="M16 1C19.5 5.5 19.5 10 16 13C12.5 10 12.5 5.5 16 1Z"/><path class="flame in" d="M16 6C17.6 8.4 17.6 10.6 16 12C14.4 10.6 14.4 8.4 16 6Z"/><path class="bowl" d="M2 15C4 25 28 25 30 15Z"/><path class="rim" d="M1 15H31"/></g>
-        <g class="diya r" transform="translate(112 166)"><circle class="halo" cx="16" cy="8" r="13" fill="url(#glow-g)"/><path class="flame" d="M16 1C19.5 5.5 19.5 10 16 13C12.5 10 12.5 5.5 16 1Z"/><path class="flame in" d="M16 6C17.6 8.4 17.6 10.6 16 12C14.4 10.6 14.4 8.4 16 6Z"/><path class="bowl" d="M2 15C4 25 28 25 30 15Z"/><path class="rim" d="M1 15H31"/></g>
-        <path class="sill" stroke-width="2" d="M0 195h160"/>
-        <text class="mono" x="47" y="140" font-size="48" text-anchor="middle">A</text>
-        <text class="mono amp" x="80" y="128" font-size="22" text-anchor="middle">&amp;</text>
-        <text class="mono" x="115" y="140" font-size="48" text-anchor="middle">M</text>
-      </svg>
-    </figure>
+<main class="page">
+  <button id="music" class="music" type="button" aria-pressed="false" data-scene-avoid hidden>
+    <svg class="note" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3.2l9-2v10.6a2.6 2.6 0 1 1-1.6-2.4V4.5L8.6 5.8v7.9a2.6 2.6 0 1 1-1.6-2.4z"/></svg>
+    <svg class="bars" viewBox="0 0 18 18" aria-hidden="true"><rect class="bar" x="2" y="3" width="3.2" height="13" rx="1"/><rect class="bar" x="7.4" y="3" width="3.2" height="13" rx="1"/><rect class="bar" x="12.8" y="3" width="3.2" height="13" rx="1"/></svg>
+    <span id="music-label">Play music</span>
+  </button>
+  <audio id="bgm" preload="none" loop data-src="/audio/bhageshri.m4a"></audio>
+  <figure class="hero">
+    <div class="window"><img class="couple" src="/img/couple.webp" width="540" height="599" alt="Aryan and Mahima in wedding garlands" fetchpriority="high" decoding="async"></div>
+    <svg class="hero-arch" viewBox="0 0 160 200" preserveAspectRatio="none" aria-hidden="true">
+      <path class="line" stroke-width="1.5" vector-effect="non-scaling-stroke" d="M6 200V84a74 74 0 0 1 148 0v116"/>
+      <path class="cusp" stroke-width="1" vector-effect="non-scaling-stroke" d="M14 200V86A18.2 18.2 0 0 1 20.5 57.4A18.2 18.2 0 0 1 38.8 34.4A18.2 18.2 0 0 1 65.3 21.7A18.2 18.2 0 0 1 94.7 21.7A18.2 18.2 0 0 1 121.2 34.4A18.2 18.2 0 0 1 139.5 57.4A18.2 18.2 0 0 1 146 86V200"/>
+      <use href="#lotus" x="66" y="0" width="28" height="15"/>
+      <g class="strand"><path class="thread" d="M25 44V84"/><circle class="b1" cx="25" cy="52" r="3.6"/><circle class="b2" cx="25" cy="60" r="3.6"/><circle class="b3" cx="25" cy="68" r="3.6"/><circle class="b4" cx="25" cy="76" r="3.6"/><use href="#bell" x="20.5" y="80" width="9" height="12"/></g>
+      <g class="strand r"><path class="thread" d="M135 44V84"/><circle class="b1" cx="135" cy="52" r="3.6"/><circle class="b2" cx="135" cy="60" r="3.6"/><circle class="b3" cx="135" cy="68" r="3.6"/><circle class="b4" cx="135" cy="76" r="3.6"/><use href="#bell" x="130.5" y="80" width="9" height="12"/></g>
+    </svg>
+  </figure>
 
-    <div class="copy">
-      <p class="std" data-t="std">Save the Date</p>
-      <h1 data-t="names">Aryan &amp; Mahima</h1>
-      <div class="when">
-        <svg class="crest" viewBox="0 0 48 26" aria-hidden="true"><use href="#lotus"/></svg>
-        <p class="date" data-t="date">13 &amp; 14 March 2027</p>
-        <p class="city" data-t="city">Nagpur</p>
+  <section class="pass" aria-labelledby="names">
+    <div class="pass-head">
+      <p class="std">Save the Date</p>
+    </div>
+
+    <div class="pass-body">
+      <div>
+        <p class="lbl">Wedding of</p>
+        <h1 id="names">Aryan &amp; Mahima</h1>
       </div>
-      <p class="invite" data-t="invite">Invitation to follow.</p>
-      <p id="countdown" class="countdown" hidden><span class="flaps" aria-hidden="true"></span><span id="cd-num" class="visually-hidden"></span><span id="cd-label" data-t="days">days to go</span></p>
-
-      <div class="actions">
-        <a id="add" class="btn" href="/aryan-mahima-wedding.ics" data-t="add">Add to my calendar</a>
-        <p id="step" class="step" aria-live="polite"></p>
-        <p class="note" data-t="note">Adds the wedding, and a reminder on 10 January to book tickets.</p>
-
-        <p id="alt-google" class="alt"><span data-t="or">Or add with Google Calendar:</span>
-          <a id="g-wed" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Aryan%20-%20Mahima%20Wedding&amp;dates=20270313/20270315&amp;location=Nagpur&amp;details=Save%20the%20date!%20Formal%20invitation%20to%20follow." data-t="g_wed">Wedding</a>
-          <a id="g-rem" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Book%20tickets%3A%20Aryan%20%26%20Mahima%27s%20wedding%20(13-14%20Mar)&amp;dates=20270110/20270111&amp;location=Nagpur&amp;details=Time%20to%20book%20travel%20for%20the%20wedding%20in%20Nagpur%20on%2013-14%20March." data-t="g_rem">Ticket reminder</a>
-        </p>
-        <p id="alt-file" class="alt" hidden><a href="/aryan-mahima-wedding.ics" data-t="samsung">Samsung phone? Use the calendar file</a></p>
+      <div class="route">
+        <div><p class="lbl">From</p><p class="home">Your home</p></div>
+        <svg class="flight" viewBox="0 0 76 30" aria-hidden="true">
+          <path class="arc" d="M4 26Q38 -2 72 26"/><circle class="dot" cx="4" cy="26" r="2.5"/><circle class="dot" cx="72" cy="26" r="2.5"/>
+          <path class="plane" transform="translate(28 3) scale(.85)" d="M3 11.2h7.2L6.5 3h2.6l6 8.2h4.6c1.3 0 2.3.4 2.3.8s-1 .8-2.3.8h-4.6l-6 8.2H6.5l3.7-8.2H3l-1.6 2.4H0l1-3.2-1-3.2h1.4z"/>
+        </svg>
+        <div class="to"><p class="lbl">To</p><p class="code">NAG</p><p class="city">Nagpur</p></div>
       </div>
-
-      <div id="hint" class="hint" hidden>
-        <p id="hint-android" data-t="hint_android" hidden>Button not working? Open this page in Chrome.</p>
-        <p id="hint-ios" data-t="hint_ios" hidden>Button not working? Tap ••• and choose Open in Safari.</p>
-        <p><a id="chrome" href="#" data-t="chrome" hidden>Open in Chrome</a> <button id="copy" type="button" data-t="copy">Copy link</button></p>
+      <div>
+        <p class="lbl">Dates</p>
+        <p class="date">13 &amp; 14 March 2027</p>
       </div>
     </div>
-  </main>
-</div>
+
+    <div class="tear" aria-hidden="true"></div>
+
+    <div class="stub">
+      <div class="stub-row">
+        <svg class="kalash" viewBox="0 0 60 86" aria-hidden="true"><path class="k-leaf" d="M0 0Q-10 -4 -20 0Q-10 4 0 0Z" transform="translate(30 23) rotate(-8)"/><path class="k-leaf-2" d="M0 0Q-10 -4 -20 0Q-10 4 0 0Z" transform="translate(30 23) rotate(18)"/><path class="k-leaf" d="M0 0Q-10 -4 -20 0Q-10 4 0 0Z" transform="translate(30 23) rotate(44)"/><path class="k-leaf" d="M0 0Q-10 -4 -20 0Q-10 4 0 0Z" transform="translate(30 23) rotate(136)"/><path class="k-leaf-2" d="M0 0Q-10 -4 -20 0Q-10 4 0 0Z" transform="translate(30 23) rotate(162)"/><path class="k-leaf" d="M0 0Q-10 -4 -20 0Q-10 4 0 0Z" transform="translate(30 23) rotate(188)"/><ellipse class="k-nut" cx="30" cy="13" rx="8" ry="9.5"/><path class="k-tilak" d="M30 8V17"/><ellipse class="k-clay-2 k-line" cx="30" cy="25" rx="12" ry="3.2"/><rect class="k-clay-2 k-line" x="22" y="25" width="16" height="7"/><path class="k-clay k-line" d="M22 31C6 36 6 66 17 74H43C54 66 54 36 38 31Z"/><path class="k-band-r" d="M12 42Q30 48 48 42"/><path class="k-band-g" d="M12.5 46Q30 52 47.5 46"/><path class="k-red" d="M30 64C26 60 26 55 30 50C34 55 34 60 30 64Z"/><path class="k-orange" d="M30 64C24 63 21 59 21 55C26 56 29 59 30 64Z"/><path class="k-orange" d="M30 64C36 63 39 59 39 55C34 56 31 59 30 64Z"/><circle class="k-red" cx="18" cy="56" r="1.4"/><circle class="k-red" cx="42" cy="56" r="1.4"/><path class="k-band-g" d="M14 68Q30 73 46 68"/><ellipse class="k-clay-2 k-line" cx="30" cy="75" rx="13" ry="3"/></svg>
+        <p id="countdown" class="countdown" hidden><span id="cd-pre">Boarding in</span><span class="flaps" aria-hidden="true"></span><span id="cd-num" class="visually-hidden"></span><span id="cd-label">days</span></p>
+        <svg class="kalash" viewBox="0 0 60 86" aria-hidden="true"><path class="k-leaf" d="M0 0Q-10 -4 -20 0Q-10 4 0 0Z" transform="translate(30 23) rotate(-8)"/><path class="k-leaf-2" d="M0 0Q-10 -4 -20 0Q-10 4 0 0Z" transform="translate(30 23) rotate(18)"/><path class="k-leaf" d="M0 0Q-10 -4 -20 0Q-10 4 0 0Z" transform="translate(30 23) rotate(44)"/><path class="k-leaf" d="M0 0Q-10 -4 -20 0Q-10 4 0 0Z" transform="translate(30 23) rotate(136)"/><path class="k-leaf-2" d="M0 0Q-10 -4 -20 0Q-10 4 0 0Z" transform="translate(30 23) rotate(162)"/><path class="k-leaf" d="M0 0Q-10 -4 -20 0Q-10 4 0 0Z" transform="translate(30 23) rotate(188)"/><ellipse class="k-nut" cx="30" cy="13" rx="8" ry="9.5"/><path class="k-tilak" d="M30 8V17"/><ellipse class="k-clay-2 k-line" cx="30" cy="25" rx="12" ry="3.2"/><rect class="k-clay-2 k-line" x="22" y="25" width="16" height="7"/><path class="k-clay k-line" d="M22 31C6 36 6 66 17 74H43C54 66 54 36 38 31Z"/><path class="k-band-r" d="M12 42Q30 48 48 42"/><path class="k-band-g" d="M12.5 46Q30 52 47.5 46"/><path class="k-red" d="M30 64C26 60 26 55 30 50C34 55 34 60 30 64Z"/><path class="k-orange" d="M30 64C24 63 21 59 21 55C26 56 29 59 30 64Z"/><path class="k-orange" d="M30 64C36 63 39 59 39 55C34 56 31 59 30 64Z"/><circle class="k-red" cx="18" cy="56" r="1.4"/><circle class="k-red" cx="42" cy="56" r="1.4"/><path class="k-band-g" d="M14 68Q30 73 46 68"/><ellipse class="k-clay-2 k-line" cx="30" cy="75" rx="13" ry="3"/></svg>
+      </div>
+      <svg class="barcode" viewBox="0 0 151.5 26" preserveAspectRatio="none" aria-hidden="true"><rect x="0" width="2" height="26"/><rect x="3" width="2" height="26"/><rect x="7.5" width="1" height="26"/><rect x="9.5" width="3" height="26"/><rect x="14" width="2.5" height="26"/><rect x="17.5" width="3" height="26"/><rect x="23" width="3" height="26"/><rect x="27" width="1.5" height="26"/><rect x="30.5" width="2" height="26"/><rect x="33.5" width="2.5" height="26"/><rect x="37" width="1" height="26"/><rect x="40.5" width="2" height="26"/><rect x="45" width="1" height="26"/><rect x="47" width="1" height="26"/><rect x="50.5" width="1" height="26"/><rect x="53" width="2" height="26"/><rect x="57.5" width="3" height="26"/><rect x="61.5" width="1.5" height="26"/><rect x="64" width="1" height="26"/><rect x="67.5" width="3" height="26"/><rect x="72.5" width="1" height="26"/><rect x="74.5" width="2.5" height="26"/><rect x="78" width="3" height="26"/><rect x="83.5" width="3" height="26"/><rect x="89" width="3" height="26"/><rect x="93.5" width="2" height="26"/><rect x="96.5" width="1" height="26"/><rect x="99" width="1" height="26"/><rect x="102" width="1.5" height="26"/><rect x="105.5" width="2.5" height="26"/><rect x="110.5" width="2" height="26"/><rect x="114" width="3" height="26"/><rect x="118.5" width="2" height="26"/><rect x="121.5" width="3" height="26"/><rect x="126.5" width="3" height="26"/><rect x="130.5" width="1" height="26"/><rect x="133" width="2" height="26"/><rect x="137.5" width="2" height="26"/><rect x="141" width="1" height="26"/><rect x="144" width="1" height="26"/><rect x="147" width="3" height="26"/></svg>
+    </div>
+  </section>
+
+  <p class="invite">Invitation to follow.</p>
+
+  <div class="actions">
+    <a id="add" class="btn" href="/aryan-mahima-wedding.ics">Add to my calendar</a>
+    <p id="step" class="step" aria-live="polite"></p>
+    <p class="note">Adds the wedding, and a reminder on 10 January to book tickets.</p>
+
+    <p id="alt-google" class="alt"><span>Or add with Google Calendar:</span>
+      <a id="g-wed" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Aryan%20-%20Mahima%20Wedding&amp;dates=20270313/20270315&amp;location=Nagpur&amp;details=Save%20the%20date!%20Formal%20invitation%20to%20follow.">Wedding</a>
+      <a id="g-rem" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Book%20tickets%3A%20Aryan%20%26%20Mahima%27s%20wedding%20(13-14%20Mar)&amp;dates=20270110/20270111&amp;location=Nagpur&amp;details=Time%20to%20book%20travel%20for%20the%20wedding%20in%20Nagpur%20on%2013-14%20March.">Ticket reminder</a>
+    </p>
+    <p id="alt-file" class="alt" hidden><a href="/aryan-mahima-wedding.ics">Samsung phone? Use the calendar file</a></p>
+  </div>
+
+  <div id="hint" class="hint" hidden>
+    <p id="hint-android" hidden>Button not working? Open this page in Chrome.</p>
+    <p id="hint-ios" hidden>Button not working? Tap ••• and choose Open in Safari.</p>
+    <p><a id="chrome" href="#" hidden>Open in Chrome</a> <button id="copy" type="button">Copy link</button></p>
+  </div>
+
+  <svg class="rangoli" viewBox="-104 -104 208 208" aria-hidden="true"><circle class="rg-rose" r="3" transform="rotate(0.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(9.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(18.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(27.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(36.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(45.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(54.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(63.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(72.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(81.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(90.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(99.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(108.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(117.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(126.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(135.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(144.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(153.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(162.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(171.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(180.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(189.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(198.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(207.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(216.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(225.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(234.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(243.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(252.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(261.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(270.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(279.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(288.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(297.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(306.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(315.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(324.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(333.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(342.0) translate(98 0)"/><circle class="rg-rose" r="3" transform="rotate(351.0) translate(98 0)"/><circle class="rg-m2" r="4.2" transform="rotate(5.6) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(16.9) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(28.1) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(39.4) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(50.6) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(61.9) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(73.1) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(84.3) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(95.6) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(106.8) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(118.1) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(129.3) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(140.6) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(151.8) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(163.1) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(174.3) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(185.6) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(196.8) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(208.1) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(219.3) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(230.6) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(241.8) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(253.1) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(264.4) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(275.6) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(286.9) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(298.1) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(309.4) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(320.6) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(331.9) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(343.1) translate(86 0)"/><circle class="rg-m2" r="4.2" transform="rotate(354.4) translate(86 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(0.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(15.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(30.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(45.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(60.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(75.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(90.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(105.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(120.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(135.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(150.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(165.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(180.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(195.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(210.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(225.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(240.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(255.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(270.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(285.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(300.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(315.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(330.0) translate(70 0)"/><path class="rg-leaf" d="M0 -3.2Q9 0 0 3.2Q-9 0 0 -3.2Z" transform="rotate(345.0) translate(70 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(11.2) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(33.8) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(56.2) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(78.8) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(101.2) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(123.8) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(146.2) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(168.8) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(191.2) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(213.8) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(236.2) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(258.8) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(281.2) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(303.8) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(326.2) translate(55 0)"/><ellipse class="rg-jas" rx="7" ry="3.6" transform="rotate(348.8) translate(55 0)"/><circle class="rg-m1" r="6.5" transform="rotate(0.0) translate(40 0)"/><circle class="rg-m1" r="6.5" transform="rotate(30.0) translate(40 0)"/><circle class="rg-m1" r="6.5" transform="rotate(60.0) translate(40 0)"/><circle class="rg-m1" r="6.5" transform="rotate(90.0) translate(40 0)"/><circle class="rg-m1" r="6.5" transform="rotate(120.0) translate(40 0)"/><circle class="rg-m1" r="6.5" transform="rotate(150.0) translate(40 0)"/><circle class="rg-m1" r="6.5" transform="rotate(180.0) translate(40 0)"/><circle class="rg-m1" r="6.5" transform="rotate(210.0) translate(40 0)"/><circle class="rg-m1" r="6.5" transform="rotate(240.0) translate(40 0)"/><circle class="rg-m1" r="6.5" transform="rotate(270.0) translate(40 0)"/><circle class="rg-m1" r="6.5" transform="rotate(300.0) translate(40 0)"/><circle class="rg-m1" r="6.5" transform="rotate(330.0) translate(40 0)"/><ellipse class="rg-rose" rx="8" ry="4.6" transform="rotate(22.5) translate(24 0)"/><ellipse class="rg-rose" rx="8" ry="4.6" transform="rotate(67.5) translate(24 0)"/><ellipse class="rg-rose" rx="8" ry="4.6" transform="rotate(112.5) translate(24 0)"/><ellipse class="rg-rose" rx="8" ry="4.6" transform="rotate(157.5) translate(24 0)"/><ellipse class="rg-rose" rx="8" ry="4.6" transform="rotate(202.5) translate(24 0)"/><ellipse class="rg-rose" rx="8" ry="4.6" transform="rotate(247.5) translate(24 0)"/><ellipse class="rg-rose" rx="8" ry="4.6" transform="rotate(292.5) translate(24 0)"/><ellipse class="rg-rose" rx="8" ry="4.6" transform="rotate(337.5) translate(24 0)"/><circle class="rg-m2" r="11"/><circle class="rg-m1" r="7"/><circle class="rg-jas" r="3"/></svg>
+</main>
 <script>
 (function(){
-  var T={
-    en:{std:"Save the Date",names:"Aryan & Mahima",date:"13 & 14 March 2027",city:"Nagpur",
-      invite:"Invitation to follow.",add:"Add to my calendar",add_google:"Add to Google Calendar",
-      add_step2:"Step 2: add the ticket reminder",note:"Adds the wedding, and a reminder on 10 January to book tickets.",
-      or:"Or add with Google Calendar:",g_wed:"Wedding",g_rem:"Ticket reminder",samsung:"Samsung phone? Use the calendar file",
-      step_ios:"Now tap Add All.",step_other:"Open the downloaded file to add both dates.",step_google:"Tap Save, then come back here.",
-      step_done:"Both dates added. See you in Nagpur!",
-      hint_android:"Button not working? Open this page in Chrome.",hint_ios:"Button not working? Tap ••• and choose Open in Safari.",
-      chrome:"Open in Chrome",copy:"Copy link",copied:"Link copied",copy_fail:"Press and hold the address bar to copy",
-      days:"days to go",day:"day to go",today:"Today is the wedding day!"},
-    hi:{std:"तारीख़ याद रखिए",names:"आर्यन और महिमा",date:"13 और 14 मार्च 2027",city:"नागपुर",
-      invite:"निमंत्रण जल्द ही आएगा।",add:"मेरे कैलेंडर में जोड़ें",add_google:"Google कैलेंडर में जोड़ें",
-      add_step2:"दूसरा कदम: टिकट रिमाइंडर जोड़ें",note:"शादी की तारीख़ और 10 जनवरी को टिकट बुक करने का रिमाइंडर जुड़ जाएगा।",
-      or:"या Google कैलेंडर से जोड़ें:",g_wed:"शादी",g_rem:"टिकट रिमाइंडर",samsung:"Samsung फ़ोन? कैलेंडर फ़ाइल से जोड़ें",
-      step_ios:"अब Add All दबाएँ।",step_other:"डाउनलोड हुई फ़ाइल खोलें, दोनों तारीख़ें जुड़ जाएँगी।",step_google:"Save दबाएँ, फिर यहाँ वापस आएँ।",
-      step_done:"दोनों तारीख़ें जुड़ गईं। नागपुर में मिलते हैं!",
-      hint_android:"बटन काम नहीं कर रहा? यह पेज Chrome में खोलें।",hint_ios:"बटन काम नहीं कर रहा? ••• दबाकर Open in Safari चुनें।",
-      chrome:"Chrome में खोलें",copy:"लिंक कॉपी करें",copied:"लिंक कॉपी हो गया",copy_fail:"कॉपी करने के लिए ऊपर का पता दबाकर रखें",
-      days:"दिन बाकी",day:"दिन बाकी",today:"आज शादी का दिन है!"},
-    mr:{std:"तारीख लक्षात ठेवा",names:"आर्यन आणि महिमा",date:"13 आणि 14 मार्च 2027",city:"नागपूर",
-      invite:"निमंत्रण लवकरच येईल.",add:"माझ्या कॅलेंडरमध्ये जोडा",add_google:"Google कॅलेंडरमध्ये जोडा",
-      add_step2:"दुसरी पायरी: तिकीट रिमाइंडर जोडा",note:"लग्नाची तारीख आणि 10 जानेवारीला तिकीट बुक करण्याचा रिमाइंडर जोडला जाईल.",
-      or:"किंवा Google कॅलेंडरने जोडा:",g_wed:"लग्न",g_rem:"तिकीट रिमाइंडर",samsung:"Samsung फोन? कॅलेंडर फाइल वापरा",
-      step_ios:"आता Add All दाबा.",step_other:"डाउनलोड झालेली फाइल उघडा, दोन्ही तारखा जोडल्या जातील.",step_google:"Save दाबा, मग इथे परत या.",
-      step_done:"दोन्ही तारखा जोडल्या. नागपूरमध्ये भेटूया!",
-      hint_android:"बटण चालत नाही? हे पेज Chrome मध्ये उघडा.",hint_ios:"बटण चालत नाही? ••• दाबा आणि Open in Safari निवडा.",
-      chrome:"Chrome मध्ये उघडा",copy:"लिंक कॉपी करा",copied:"लिंक कॉपी झाली",copy_fail:"कॉपी करण्यासाठी वरचा पत्ता दाबून ठेवा",
-      days:"दिवस बाकी",day:"दिवस बाकी",today:"आज लग्नाचा दिवस!"}
-  };
+  var S={add:"Add to my calendar",add_google:"Add to Google Calendar",add_step2:"Step 2: add the ticket reminder",
+    step_ios:"Now tap Add All.",step_other:"Open the downloaded file to add both dates.",step_google:"Tap Save, then come back here.",
+    step_done:"Both dates added. See you in Nagpur!",copied:"Link copied",copy_fail:"Press and hold the address bar to copy",
+    days:"days",day:"day",today:"Today is the wedding day!"};
 
   var ua=navigator.userAgent||"";
   var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
@@ -300,16 +314,14 @@ h1{font-family:var(--font-display);font-weight:var(--display-weight);font-size:v
 
   var add=$("add"),step=$("step"),copy=$("copy");
   var G_WED=$("g-wed").href,G_REM=$("g-rem").href;
-  var lang="en",stepKey="",googleStep=0;
+  var googleStep=0;
 
-  function t(k){return (T[lang]&&T[lang][k])||T.en[k]}
-  function say(k){stepKey=k;step.textContent=k?t(k):""}
+  function say(k){step.textContent=k?S[k]:""}
 
   // Android: two-step Google Calendar flow (many Android phones cannot open a .ics file)
   function setButton(){
-    if(mode!=="android"){add.setAttribute("data-t","add");add.textContent=t("add");return}
-    var k=googleStep===1?"add_step2":"add_google";
-    add.setAttribute("data-t",k);add.textContent=t(k);
+    if(mode!=="android")return;
+    add.textContent=googleStep===1?S.add_step2:S.add_google;
     add.href=googleStep===1?G_REM:G_WED;
   }
   function syncGoogleStep(){
@@ -320,29 +332,6 @@ h1{font-family:var(--font-display);font-weight:var(--display-weight);font-size:v
     setButton();
     if(s===1)say("step_google");
   }
-
-  function setLang(l){
-    lang=T[l]?l:"en";
-    document.documentElement.lang=lang;
-    var els=document.querySelectorAll("[data-t]");
-    for(var i=0;i<els.length;i++){var k=els[i].getAttribute("data-t");if(T[lang][k])els[i].textContent=T[lang][k]}
-    var bs=document.querySelectorAll(".langs button");
-    for(var j=0;j<bs.length;j++)bs[j].setAttribute("aria-pressed",String(bs[j].getAttribute("data-lang")===lang));
-    setButton();
-    if(stepKey)step.textContent=t(stepKey);
-    if(copy.getAttribute("data-state"))copy.textContent=t(copy.getAttribute("data-state"));
-  }
-
-  // first choice: what the guest picked before, then the phone's language, then English
-  var saved=store("localStorage","am-lang"),pick="en";
-  if(T[saved])pick=saved;
-  else{var nl=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]);
-    for(var n=0;n<nl.length;n++){var c=String(nl[n]).slice(0,2).toLowerCase();if(c==="hi"||c==="mr"){pick=c;break}if(c==="en")break}}
-
-  document.querySelector(".langs").addEventListener("click",function(e){
-    var b=e.target.closest?e.target.closest("button[data-lang]"):null;if(!b)return;
-    store("localStorage","am-lang",b.getAttribute("data-lang"));setLang(b.getAttribute("data-lang"));
-  });
 
   if(mode==="android"){$("alt-google").hidden=true;$("alt-file").hidden=false}
   add.addEventListener("click",function(){
@@ -365,25 +354,25 @@ h1{font-family:var(--font-display);font-weight:var(--display-weight);font-size:v
 
   copy.addEventListener("click",function(){
     var url=location.origin+location.pathname;
-    function done(){copy.setAttribute("data-state","copied");copy.textContent=t("copied")}
+    function done(){copy.textContent=S.copied}
     function fallback(){
       var x=document.createElement("textarea");x.value=url;x.setAttribute("readonly","");x.style.position="fixed";x.style.opacity="0";
       document.body.appendChild(x);x.select();
-      try{if(document.execCommand("copy"))done();else throw 0}catch(e){copy.setAttribute("data-state","copy_fail");copy.textContent=t("copy_fail")}
+      try{if(document.execCommand("copy"))done();else throw 0}catch(e){copy.textContent=S.copy_fail}
       document.body.removeChild(x);
     }
     try{navigator.clipboard.writeText(url).then(done,fallback)}catch(e){fallback()}
   });
 
-  // split-flap days-to-go board, counted on India time so every guest sees the same number
+  // split-flap "Boarding in N days", counted on India time so every guest sees the same number
   (function(){
     var now=new Date(),ist=new Date(now.getTime()+(330+now.getTimezoneOffset())*60000);
     var days=Math.round((Date.UTC(2027,2,13)-Date.UTC(ist.getFullYear(),ist.getMonth(),ist.getDate()))/864e5);
     var box=$("countdown"),flaps=box.querySelector(".flaps"),label=$("cd-label");
     if(days<-1)return;
     box.hidden=false;
-    if(days<=0){flaps.hidden=true;label.setAttribute("data-t","today");return}
-    label.setAttribute("data-t",days===1?"day":"days");
+    if(days<=0){flaps.hidden=true;$("cd-pre").hidden=true;label.textContent=S.today;return}
+    label.textContent=days===1?S.day:S.days;
     $("cd-num").textContent=days+" ";
     var digits=String(days<10?"0"+days:days).split("");
     var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -409,7 +398,29 @@ h1{font-family:var(--font-display);font-weight:var(--display-weight);font-size:v
     });
   })();
 
-  setLang(pick);
+  // background music: shown only when the song file exists; it plays only after the guest taps (phones block autoplay)
+  (function(){
+    var btn=$("music"),bgm=$("bgm"),label=$("music-label"),src=bgm&&bgm.getAttribute("data-src"),want=false;
+    if(!btn||!bgm||!src||!window.fetch)return;
+    fetch(src,{method:"HEAD"}).then(function(r){if(!r.ok)return;btn.hidden=false;try{document.dispatchEvent(new Event("scene:layout"))}catch(e){}},function(){});
+    function ui(on){btn.setAttribute("aria-pressed",String(on));label.textContent=on?"Pause music":"Play music"}
+    btn.addEventListener("click",function(){
+      if(!bgm.src)bgm.src=src;
+      if(bgm.paused){want=true;var p=bgm.play();if(p&&p.catch)p.catch(function(){want=false;ui(false)})}
+      else{want=false;bgm.pause()}
+    });
+    bgm.addEventListener("play",function(){ui(true)});
+    bgm.addEventListener("pause",function(){ui(false)});
+    bgm.addEventListener("error",function(){want=false;btn.hidden=true});
+    // stop when the guest leaves the page, carry on when they come back
+    document.addEventListener("visibilitychange",function(){
+      if(document.hidden){if(!bgm.paused)bgm.pause()}
+      else if(want){var p=bgm.play();if(p&&p.catch)p.catch(function(){})}
+    });
+    if("mediaSession" in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:"Bhageshri",artist:"Janapriyan Levine",album:"Aryan & Mahima | Save the date"});
+  })();
+
+  setButton();
   syncGoogleStep();
 })();
 </script>
