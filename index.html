@@ -128,8 +128,8 @@ svg{display:block}
 .js .page.revealed .hint.later,.js .page.revealed .rangoli.later{transition-delay:.3s}
 .pass-inner:focus-visible{outline:3px solid var(--color-focus);outline-offset:6px;border-radius:var(--radius-pass)}
 /* until the first touch the card peeks over now and then, to show it can be turned */
-.js .pass.idle .pass-inner{animation:peek 4.8s ease-in-out 1.4s infinite}
-@keyframes peek{0%,58%,100%{transform:rotateY(0)}70%{transform:rotateY(-34deg) rotateZ(-1.5deg) scale(1.02)}82%{transform:rotateY(9deg)}91%{transform:rotateY(-3deg)}}
+.js .pass.idle .pass-inner{animation:peek 3.6s ease-in-out 1s infinite}
+@keyframes peek{0%,44%,100%{transform:rotateY(0)}60%{transform:rotateY(-34deg) rotateZ(-1.5deg) scale(1.02)}76%{transform:rotateY(9deg)}88%{transform:rotateY(-3deg)}}
 .front{position:relative;border-radius:var(--radius-pass);box-shadow:var(--shadow-drop);-webkit-backface-visibility:hidden;backface-visibility:hidden}
 /* without script the details simply show; with script the pass starts face-down and flips over on tap */
 .cover{display:none}
@@ -328,7 +328,7 @@ h1{font-family:var(--font-display);font-weight:var(--display-weight);font-size:c
     <p class="note">Adds the wedding, and a reminder on 10 January to book tickets.</p>
 
     <p id="alt-google" class="alt"><span>Or add with Google Calendar:</span>
-      <a id="g-wed" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Aryan%20-%20Mahima%20Wedding&amp;dates=20270313/20270315&amp;location=Nagpur&amp;details=Save%20the%20date!%20Formal%20invitation%20to%20follow.">Wedding</a>
+      <a id="g-wed" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Aryan%20%26%20Mahima%27s%20Wedding%20(13-14%20Mar)&amp;dates=20270313/20270315&amp;location=Nagpur&amp;details=Save%20the%20date!%20Formal%20invitation%20to%20follow.">Wedding</a>
       <a id="g-rem" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Book%20tickets%3A%20Aryan%20%26%20Mahima%27s%20wedding%20(13-14%20Mar)&amp;dates=20270110/20270111&amp;location=Nagpur&amp;details=Time%20to%20book%20travel%20for%20the%20wedding%20in%20Nagpur%20on%2013-14%20March.">Ticket reminder</a>
     </p>
     <p id="alt-file" class="alt" hidden><a href="/aryan-mahima-wedding.ics">Samsung phone? Use the calendar file</a></p>

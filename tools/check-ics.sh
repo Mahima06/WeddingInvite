@@ -11,6 +11,7 @@ grep -q $'^UID:85454b27-3e3f-4f7d-8031-cac6cfb47612@aryan-mahima\r' "$f" && echo
 [ "$(grep -c '^DTSTAMP:' "$f")" -eq 2 ] && echo "PASS 2 DTSTAMPs" || { echo "FAIL DTSTAMP count"; ok=0; }
 grep -q $'^DTSTART;VALUE=DATE:20270313\r' "$f" && grep -q $'^DTEND;VALUE=DATE:20270315\r' "$f" && echo "PASS wedding all-day 13-14 Mar (DTEND 15 Mar, exclusive)" || { echo "FAIL wedding dates"; ok=0; }
 grep -q $'^DTSTART;VALUE=DATE:20270110\r' "$f" && grep -q $'^DTEND;VALUE=DATE:20270111\r' "$f" && echo "PASS reminder all-day 10 Jan" || { echo "FAIL reminder dates"; ok=0; }
-[ "$(grep -c $'^SEQUENCE:1\r' "$f")" -eq 1 ] && echo "PASS reminder SEQUENCE 1 (bumped for the time change)" || { echo "FAIL reminder SEQUENCE"; ok=0; }
+[ "$(grep -c $'^SEQUENCE:1\r' "$f")" -eq 2 ] && echo "PASS both events SEQUENCE 1 (wedding: dates added to the name; reminder: made all-day)" || { echo "FAIL SEQUENCE"; ok=0; }
+grep -q $'^SUMMARY:Aryan & Mahima\'s Wedding (13-14 Mar)\r' "$f" && echo "PASS wedding name shows both days" || { echo "FAIL wedding name"; ok=0; }
 grep -q $'^TRIGGER:PT10H\r' "$f" && echo "PASS VALARM at 10:00 on the reminder day" || { echo "FAIL VALARM"; ok=0; }
 [ $ok -eq 1 ] && echo "ALL GOOD" || exit 1
