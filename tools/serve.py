@@ -8,7 +8,7 @@ class H(http.server.SimpleHTTPRequestHandler):
             self.send_header("Content-Disposition", 'inline; filename="aryan-mahima-wedding.ics"')
             self.send_header("Cache-Control", "public, max-age=0, must-revalidate")
         super().end_headers()
-    extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, ".ics": "text/calendar; charset=utf-8", ".svg": "image/svg+xml"}
+    extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, ".ics": "text/calendar; charset=utf-8", ".svg": "image/svg+xml", ".woff": "font/woff", ".woff2": "font/woff2"}
 s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 try: s.connect(("8.8.8.8", 80)); ip = s.getsockname()[0]
 except Exception: ip = "your-computer-ip"

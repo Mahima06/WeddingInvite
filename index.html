@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#f6e9d5">
 <title>Aryan &amp; Mahima | Save the date</title>
 <meta name="description" content="13-14 March 2027, Nagpur. Formal invitation to follow.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,89 +14,405 @@
 <meta property="og:url" content="https://aryan-mahima.vercel.app/">
 <meta property="og:title" content="Aryan &amp; Mahima | Save the date">
 <meta property="og:description" content="13-14 March 2027, Nagpur. Tap to add it to your calendar.">
-<meta property="og:image" content="https://aryan-mahima.vercel.app/og/og-v1.jpg">
+<meta property="og:image" content="https://aryan-mahima.vercel.app/og/og-v2.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aryan and Mahima, save the date: 13 and 14 March 2027, Nagpur">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Aryan &amp; Mahima | Save the date">
 <meta name="twitter:description" content="13-14 March 2027, Nagpur. Tap to add it to your calendar.">
-<meta name="twitter:image" content="https://aryan-mahima.vercel.app/og/og-v1.jpg">
+<meta name="twitter:image" content="https://aryan-mahima.vercel.app/og/og-v2.jpg">
 
+<link rel="preload" href="/fonts/am-display.woff" as="font" type="font/woff" crossorigin>
 <style>
-:root{--bg:#F3F6F1;--ink:#1F2A44;--muted:#4A5672;--accent:#E0A100;--on-accent:#1F2A44;--line:#C9D2C4}
-@media (prefers-color-scheme:dark){:root{--bg:#141B2D;--ink:#EEF1F7;--muted:#AEB8CF;--accent:#F2B632;--on-accent:#141B2D;--line:#34405E}}
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
- -webkit-text-size-adjust:100%;display:flex;justify-content:center;
- padding:env(safe-area-inset-top) 20px env(safe-area-inset-bottom)}
-main{width:100%;max-width:420px;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px 0}
-.save{margin:6px 0 0;color:var(--muted);font-size:1rem}
-h1{font:400 clamp(2.2rem,11vw,3rem)/1.1 Georgia,"Times New Roman",serif;margin:0}
-.date{font-size:1.5rem;font-weight:600;margin:0}
-.city{margin:0;font-size:1.2rem}
-.note{margin:0;color:var(--muted);font-size:1rem}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;margin-top:10px;padding:12px 20px;
- background:var(--accent);color:var(--on-accent);border-radius:14px;font-size:1.25rem;font-weight:700;text-decoration:none;
- -webkit-tap-highlight-color:transparent}
+/* Hallmark · shape: Single screen, the date and place boxed · genre: editorial · theme: Solstice (deal: manual) · redesign: full
+ * hero: Stage, the arch over the names on phones, split arch and type from 768px · nav: the language switch only · footer: none · imagery: a live canvas (marigold toran, lights, petals) and the A & M monogram in the photo slot · signature: Save the Date in sindoor red over the names, the cusped arch with diyas and bells, and a split-flap days-to-go board · solstice: long-light only, no dark mode by the couple's choice
+ * axes: light/high-contrast-serif/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, cream and serif alone could be any invitation; the sindoor button, the haldi-gold arch and the three-language switch make it this wedding */
+/* Hallmark · dropped https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Book%20tickets%3A%20Aryan%20%26%20Mahima%27s%20wedding%20(13-14%20Mar)&amp;dates=20270110T094500/20270110T100000&amp;ctz=Asia/Kolkata&amp;location=Nagpur · the 09:45 ticket reminder became an all-day event on 10 January, so its Google link now carries dates=20270110/20270111 */
+
+/* Hallmark · waive 80 · the toran, diyas, bells and lotus are drawn in code · the couple asked for wedding elements and a live background, and no photograph exists yet */
+/* Hallmark · waive 82 · the split-flap tiles show one real number, the days left until 13 March · the couple asked for a split-flap countdown */
+
+/* ---------- tokens ---------- */
+/* single-theme policy: light only, by the couple's choice. No .dark companion on purpose; color-scheme stops browsers from auto-darkening. */
+:root{
+  color-scheme:light only;
+  --space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;
+  --text-xs:.8125rem;--text-sm:.9375rem;--text-md:1.0625rem;--text-lg:1.25rem;
+  --text-display:clamp(2.25rem,10vw,3.5rem);
+  --ease-out:cubic-bezier(.16,1,.3,1);--dur-micro:120ms;--dur-short:150ms;
+  --container:960px;--gutter:20px;
+  --radius-pill:999px;--rule-hair:1px;--rule-bar:2px;
+  --tracking-display:-.005em;--display-weight:400;
+
+  --color-paper:#f6e9d5;--color-paper-2:#fbf4e6;--color-paper-3:#ecd8b6;
+  --color-ink:#3a1e0e;--color-ink-2:#523525;--color-muted:#78553c;--color-rule:#e0c69f;
+  --color-accent:#c9212e;--color-accent-hover:#b00921;--color-accent-ink:#fbf4e6;--color-focus:#c9212e;--color-std:#c9212e;
+  --color-gold:#de9c31;
+  --color-marigold:#f4a62a;--color-marigold-2:#e2711d;--color-rose:#c8324b;--color-leaf:#5b7f3a;--color-glow:#f7c768;
+  --color-flap:#3a1e0e;--color-flap-2:#4a2816;--color-flap-ink:#fbf4e6;--color-shadow:rgba(58,30,14,.22);
+
+  --font-deva:"AM Deva Hindi";
+  --font-display:"AM Display",var(--font-deva),Georgia,"Kohinoor Devanagari","Noto Serif Devanagari",serif;
+  --font-body:"Archivo",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Kohinoor Devanagari","Noto Sans Devanagari",sans-serif;
+  --shadow-card:0 22px 40px -26px var(--color-shadow),0 2px 0 var(--color-paper-3);
+  --flip:70ms;
+}
+:root:lang(mr){--font-deva:"AM Deva Marathi"}
+
+@font-face{font-family:"AM Display";src:url(/fonts/am-display.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Archivo";src:url(/fonts/archivo.woff) format("woff");font-weight:400 600;font-display:swap}
+@font-face{font-family:"AM Deva Hindi";src:url(/fonts/tiro-deva-hindi.woff) format("woff");font-display:swap;unicode-range:U+0900-097F,U+200C-200D,U+25CC}
+@font-face{font-family:"AM Deva Marathi";src:url(/fonts/tiro-deva-marathi.woff) format("woff");font-display:swap;unicode-range:U+0900-097F,U+200C-200D,U+25CC}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-color:var(--color-muted) var(--color-paper)}
+::selection{background:var(--color-rule);color:var(--color-ink)}
+body{margin:0;background:var(--color-paper);color:var(--color-ink-2);font-family:var(--font-body);font-size:var(--text-md);line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,p,dl,dd,figure{margin:0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em}
+button{font:inherit;color:inherit}
+svg{display:block}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--color-focus);outline-offset:3px}
+
+/* ---------- page ---------- */
+#scene{position:fixed;top:0;left:0;z-index:0;pointer-events:none}
+.sprites{position:absolute;width:0;height:0;overflow:hidden}
+.page{position:relative;z-index:1;width:100%;max-width:var(--container);margin-inline:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+  padding:calc(env(safe-area-inset-top) + 56px) calc(env(safe-area-inset-right) + var(--gutter)) calc(env(safe-area-inset-bottom) + var(--space-lg)) calc(env(safe-area-inset-left) + var(--gutter))}
+
+.langs{position:absolute;z-index:2;top:calc(env(safe-area-inset-top) + var(--space-2xs));right:calc(env(safe-area-inset-right) + var(--space-sm));display:flex;gap:0;padding:0 var(--space-2xs);
+  background:var(--color-paper-2);border:var(--rule-hair) solid var(--color-gold);border-radius:var(--radius-pill);box-shadow:var(--shadow-card)}
+.langs button{min-height:44px;min-width:44px;padding:0 var(--space-sm);border:0;background:none;cursor:pointer;
+  font-size:var(--text-sm);font-weight:500;color:var(--color-muted);text-decoration:underline 2px transparent;text-underline-offset:.4em;
+  transition:color var(--dur-micro) var(--ease-out),text-decoration-color var(--dur-micro) var(--ease-out)}
+.langs button:hover{color:var(--color-ink)}
+.langs button[aria-pressed="true"]{color:var(--color-ink);text-decoration-color:var(--color-gold)}
+
+.stage{flex:1;width:100%;max-width:var(--container);margin-inline:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-sm);text-align:center;padding-block:var(--space-xs)}
+
+/* the arch: monogram now, photo later (a photo as the first child replaces the monogram) */
+.arch{position:relative;width:clamp(76px,13svh,160px);aspect-ratio:4/5;color:var(--color-ink)}
+.arch>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50% 50% 0 0/40% 40% 0 0;
+  outline:var(--rule-hair) solid var(--color-rule);outline-offset:-1px;filter:sepia(.2) saturate(.95)}
+.arch:has(>img)>svg{display:none}
+.arch .line{fill:none;stroke:var(--color-gold)}
+.arch .sill{fill:none;stroke:var(--color-ink)}
+.arch .mono{font-family:var(--font-display);fill:var(--color-ink)}
+.arch .amp{fill:var(--color-accent)}
+.arch .cusp{fill:none;stroke:var(--color-gold)}
+.arch .thread{fill:none;stroke:var(--color-gold);stroke-width:.8}
+.arch .m1{fill:var(--color-marigold)}.arch .m2{fill:var(--color-marigold-2)}
+.bell-f{fill:var(--color-gold);stroke:var(--color-gold)}.bell-s{fill:none;stroke:var(--color-gold)}
+.arch .strand{transform-box:fill-box;transform-origin:50% 0;animation:swing 3.4s ease-in-out infinite alternate}
+.arch .strand.r{animation-delay:-1.7s}
+.arch .bowl{fill:var(--color-marigold-2)}.arch .rim{fill:none;stroke:var(--color-gold);stroke-width:1.2}
+.arch .flame{fill:var(--color-marigold);transform-box:fill-box;transform-origin:50% 100%;animation:flicker 1.6s ease-in-out infinite}
+.arch .flame.in{fill:var(--color-glow)}
+.arch .diya.r .flame{animation-delay:-.7s}
+.arch .halo{animation:breathe 2.4s ease-in-out infinite alternate}
+.g0{stop-color:var(--color-glow);stop-opacity:.9}.g1{stop-color:var(--color-glow);stop-opacity:0}
+@keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes flicker{0%,100%{transform:scale(1,1);opacity:1}35%{transform:scale(.9,1.1)}65%{transform:scale(1.06,.93);opacity:.85}}
+@keyframes breathe{from{opacity:.5}to{opacity:1}}
+
+/* lotus (arch finial and divider) */
+.lotus-p{fill:var(--color-paper-2);stroke:var(--color-gold);stroke-width:1}.lotus-c{fill:var(--color-marigold);stroke:var(--color-marigold-2);stroke-width:1}.lotus-b{fill:none;stroke:var(--color-gold);stroke-width:1.2}
+
+/* split-flap days-to-go board */
+.countdown{display:flex;align-items:center;gap:var(--space-sm);color:var(--color-ink-2);font-weight:500}
+.flaps{display:flex;gap:var(--space-2xs)}
+.flap{position:relative;display:block;width:1.2em;height:1.5em;font-family:var(--font-display);font-size:1.75rem;line-height:1.5em;color:var(--color-flap-ink);background:var(--color-flap);perspective:240px;border-radius:5px;box-shadow:0 6px 12px -8px var(--color-shadow)}
+.flap .h{position:absolute;left:0;right:0;height:50%;overflow:hidden;text-align:center;background:var(--color-flap);backface-visibility:hidden}
+.flap .h>span{display:block;height:200%}
+.flap .t,.flap .ft{top:0;border-radius:5px 5px 0 0}
+.flap .b,.flap .fb{bottom:0;border-radius:0 0 5px 5px;background:var(--color-flap-2)}
+.flap .b>span,.flap .fb>span{transform:translateY(-50%)}
+.flap .ft{z-index:2;transform-origin:50% 100%}
+.flap .fb{z-index:2;transform-origin:50% 0;transform:rotateX(90deg)}
+.flap::after{content:"";position:absolute;z-index:3;left:0;right:0;top:50%;height:1px;background:var(--color-paper);opacity:.35}
+.flap.go .ft{animation:flap-top var(--flip) ease-in forwards}
+.flap.go .fb{animation:flap-bottom var(--flip) ease-out var(--flip) forwards}
+@keyframes flap-top{to{transform:rotateX(-90deg)}}
+@keyframes flap-bottom{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+h1{font-family:var(--font-display);font-weight:var(--display-weight);font-size:var(--text-display);line-height:1.02;letter-spacing:var(--tracking-display);
+  color:var(--color-ink);font-synthesis:none;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+
+.copy{display:flex;flex-direction:column;align-items:center;gap:var(--space-md);width:100%;max-width:420px}
+
+/* Save the Date headline */
+.std{font-family:var(--font-display);font-size:clamp(1.875rem,8.5vw,2.75rem);line-height:1.05;letter-spacing:var(--tracking-display);color:var(--color-std);text-wrap:balance}
+/* the date and place, boxed: double gold hairline, a lotus on the top edge */
+.when{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--space-2xs);margin-top:var(--space-sm);padding:var(--space-lg) var(--space-xl) var(--space-sm);
+  background:var(--color-paper-2);border:var(--rule-hair) solid var(--color-gold);box-shadow:var(--shadow-card);text-align:center}
+.when::before{content:"";position:absolute;inset:4px;border:var(--rule-hair) solid var(--color-gold);opacity:.6;pointer-events:none}
+.when .crest{position:absolute;top:-12px;left:50%;width:48px;height:22px;margin-left:calc(var(--space-lg) * -1);padding:0 var(--space-2xs);background:linear-gradient(transparent 0 50%,var(--color-paper-2) 50% 100%)}
+.date{font-family:var(--font-display);font-size:clamp(1.375rem,6vw,1.75rem);line-height:1.15;color:var(--color-ink);font-variant-numeric:lining-nums}
+.city{font-family:var(--font-display);font-size:var(--text-lg);line-height:1.2;color:var(--color-ink-2)}
+.invite{font-size:var(--text-sm);color:var(--color-muted);text-wrap:balance}
+
+/* the one action */
+.actions{display:flex;flex-direction:column;align-items:center;gap:var(--space-xs);width:100%}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;padding:var(--space-sm) var(--space-lg);
+  border:0;border-radius:var(--radius-pill);background:var(--color-accent);color:var(--color-accent-ink);
+  font-size:var(--text-lg);font-weight:600;line-height:1.2;text-decoration:none;text-align:center;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:background-color var(--dur-micro) var(--ease-out),transform var(--dur-micro) var(--ease-out)}
+.btn:hover{background:var(--color-accent-hover)}
 .btn:active{transform:scale(.98)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.step{min-height:1.5em;margin:0;font-size:1rem;color:var(--muted)}
-.alt{font-size:.95rem;color:var(--muted);margin:2px 0 0}
-.alt a{color:var(--ink);display:inline-block;padding:10px 6px;text-decoration:underline}
-.hint{font-size:.95rem;color:var(--muted);margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;width:100%}
-.hint button{font:inherit;color:var(--ink);background:none;border:0;text-decoration:underline;padding:10px 6px;min-height:44px}
-body.inapp .hint{border-color:var(--accent);color:var(--ink);font-size:1.05rem;font-weight:600}
-@media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+.btn:focus-visible{outline-offset:4px}
+.note{font-size:var(--text-sm);color:var(--color-muted);text-wrap:balance}
+.step{min-height:1.5em;font-size:var(--text-md);font-weight:600;color:var(--color-ink)}
+.step:empty{min-height:0}
+.alt{font-size:var(--text-sm);color:var(--color-muted)}
+.alt a{display:inline-block;padding:var(--space-sm) var(--space-xs);color:var(--color-ink);text-decoration-color:var(--color-gold);transition:text-decoration-color var(--dur-micro) var(--ease-out)}
+.alt a:hover{text-decoration-color:var(--color-accent);text-decoration-thickness:2px}
+
+/* in-app browser hint: hidden unless the script finds an in-app browser */
+.hint{width:100%;padding:var(--space-sm) var(--space-md);border:var(--rule-hair) solid var(--color-gold);font-size:var(--text-sm);color:var(--color-ink);text-align:center}
+.hint p+p{margin-top:var(--space-2xs)}
+.hint a,.hint button{display:inline-block;min-height:44px;padding:var(--space-sm) var(--space-xs);border:0;background:none;color:var(--color-ink);font-weight:600;
+  text-decoration:underline;text-decoration-color:var(--color-gold);cursor:pointer;transition:text-decoration-color var(--dur-micro) var(--ease-out)}
+.hint a:hover,.hint button:hover{text-decoration-color:var(--color-accent);text-decoration-thickness:2px}
+.btn[aria-disabled="true"],.alt a[aria-disabled="true"],.hint a[aria-disabled="true"],button:disabled{opacity:.55;cursor:not-allowed;pointer-events:none}
+
+/* ---------- tablet and desktop ---------- */
+@media (min-width:768px){
+  :root{--gutter:40px;--text-display:clamp(3rem,5vw,4.5rem)}
+  .stage{flex-direction:row;justify-content:center;gap:var(--space-2xl);text-align:left}
+  .arch{width:min(34vw,300px);flex:none}
+  .copy,.actions{align-items:flex-start}
+  .copy{max-width:440px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.btn:active{transform:none}}
 </style>
 </head>
 <body>
-<main>
-  <p class="save">Save the date</p>
-  <h1>Aryan &amp; Mahima</h1>
-  <p class="date">13-14 March 2027</p>
-  <p class="city">Nagpur</p>
-  <p class="note">Formal invitation to follow</p>
+<canvas id="scene" aria-hidden="true"></canvas>
+<svg class="sprites" aria-hidden="true" focusable="false"><defs>
+  <symbol id="lotus" viewBox="0 0 48 26"><path class="lotus-p" d="M24 22C16 22 8 19 4 13C11 12 18 15 24 22ZM24 22C32 22 40 19 44 13C37 12 30 15 24 22Z"/><path class="lotus-p" d="M24 21C18 19 13 13 12 6C18 8 22 13 24 21ZM24 21C30 19 35 13 36 6C30 8 26 13 24 21Z"/><path class="lotus-c" d="M24 1C28 7 28 15 24 21C20 15 20 7 24 1Z"/><path class="lotus-b" d="M14 25H34"/></symbol>
+  <symbol id="bell" viewBox="0 0 12 16"><path class="bell-f" d="M6 0V3.5M2 12C2 6.5 3.5 3.5 6 3.5S10 6.5 10 12Z" stroke-width=".8"/><path class="bell-s" d="M1 12H11" stroke-width="1.4"/><circle class="bell-f" cx="6" cy="14.2" r="1.3"/></symbol>
+</defs></svg>
+<div class="page">
+  <nav class="langs" aria-label="Language" data-scene-avoid>
+    <button type="button" data-lang="en" aria-pressed="true" lang="en">English</button>
+    <button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिंदी</button>
+    <button type="button" data-lang="mr" aria-pressed="false" lang="mr">मराठी</button>
+  </nav>
 
-  <a id="add" class="btn" href="/aryan-mahima-wedding.ics">Add to my calendar</a>
-  <p id="step" class="step" aria-live="polite"></p>
+  <main class="stage">
+    <figure class="arch" data-slot="photo">
+      <!-- Photo later: put <img src="/img/photo-600.jpg" width="600" height="750" alt="Aryan and Mahima" fetchpriority="high"> here, first inside the figure. -->
+      <svg viewBox="0 0 160 200" role="img" aria-labelledby="mono-t">
+        <title id="mono-t">Aryan and Mahima monogram</title>
+        <defs><radialGradient id="glow-g"><stop offset="0" class="g0"/><stop offset="1" class="g1"/></radialGradient></defs>
+        <path class="line" stroke-width="1.5" d="M6 194V84a74 74 0 0 1 148 0v110"/>
+        <path class="cusp" stroke-width=".9" d="M14 194V86A18.2 18.2 0 0 1 20.5 57.4A18.2 18.2 0 0 1 38.8 34.4A18.2 18.2 0 0 1 65.3 21.7A18.2 18.2 0 0 1 94.7 21.7A18.2 18.2 0 0 1 121.2 34.4A18.2 18.2 0 0 1 139.5 57.4A18.2 18.2 0 0 1 146 86V194"/>
+        <use href="#lotus" x="66" y="0" width="28" height="15"/>
+        <g class="strand"><path class="thread" d="M44 30V66"/><circle class="m1" cx="44" cy="42" r="4"/><circle class="m2" cx="44" cy="51" r="4"/><circle class="m1" cx="44" cy="60" r="4"/><use href="#bell" x="39" y="64" width="10" height="13"/></g>
+        <g class="strand r"><path class="thread" d="M116 30V66"/><circle class="m2" cx="116" cy="42" r="4"/><circle class="m1" cx="116" cy="51" r="4"/><circle class="m2" cx="116" cy="60" r="4"/><use href="#bell" x="111" y="64" width="10" height="13"/></g>
+        <g class="diya" transform="translate(16 166)"><circle class="halo" cx="16" cy="8" r="13" fill="url(#glow-g)"/><path class="flame" d="M16 1C19.5 5.5 19.5 10 16 13C12.5 10 12.5 5.5 16 1Z"/><path class="flame in" d="M16 6C17.6 8.4 17.6 10.6 16 12C14.4 10.6 14.4 8.4 16 6Z"/><path class="bowl" d="M2 15C4 25 28 25 30 15Z"/><path class="rim" d="M1 15H31"/></g>
+        <g class="diya r" transform="translate(112 166)"><circle class="halo" cx="16" cy="8" r="13" fill="url(#glow-g)"/><path class="flame" d="M16 1C19.5 5.5 19.5 10 16 13C12.5 10 12.5 5.5 16 1Z"/><path class="flame in" d="M16 6C17.6 8.4 17.6 10.6 16 12C14.4 10.6 14.4 8.4 16 6Z"/><path class="bowl" d="M2 15C4 25 28 25 30 15Z"/><path class="rim" d="M1 15H31"/></g>
+        <path class="sill" stroke-width="2" d="M0 195h160"/>
+        <text class="mono" x="47" y="140" font-size="48" text-anchor="middle">A</text>
+        <text class="mono amp" x="80" y="128" font-size="22" text-anchor="middle">&amp;</text>
+        <text class="mono" x="115" y="140" font-size="48" text-anchor="middle">M</text>
+      </svg>
+    </figure>
 
-  <p class="alt">Or add with Google Calendar:
-    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Aryan%20-%20Mahima%20Wedding&amp;dates=20270313/20270315&amp;location=Nagpur&amp;details=Save%20the%20date!%20Formal%20invitation%20to%20follow.">Wedding</a>
-    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Book%20tickets%3A%20Aryan%20%26%20Mahima%27s%20wedding%20(13-14%20Mar)&amp;dates=20270110T094500/20270110T100000&amp;ctz=Asia/Kolkata&amp;location=Nagpur">Ticket reminder</a>
-  </p>
+    <div class="copy">
+      <p class="std" data-t="std">Save the Date</p>
+      <h1 data-t="names">Aryan &amp; Mahima</h1>
+      <div class="when">
+        <svg class="crest" viewBox="0 0 48 26" aria-hidden="true"><use href="#lotus"/></svg>
+        <p class="date" data-t="date">13 &amp; 14 March 2027</p>
+        <p class="city" data-t="city">Nagpur</p>
+      </div>
+      <p class="invite" data-t="invite">Invitation to follow.</p>
+      <p id="countdown" class="countdown" hidden><span class="flaps" aria-hidden="true"></span><span id="cd-num" class="visually-hidden"></span><span id="cd-label" data-t="days">days to go</span></p>
 
-  <p id="hint" class="hint">Button not working? Open this page in a full mobile browser
-    (tap the <b>&#8942;</b> or share icon). <button id="copy" type="button">Copy link</button></p>
-</main>
+      <div class="actions">
+        <a id="add" class="btn" href="/aryan-mahima-wedding.ics" data-t="add">Add to my calendar</a>
+        <p id="step" class="step" aria-live="polite"></p>
+        <p class="note" data-t="note">Adds the wedding, and a reminder on 10 January to book tickets.</p>
+
+        <p id="alt-google" class="alt"><span data-t="or">Or add with Google Calendar:</span>
+          <a id="g-wed" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Aryan%20-%20Mahima%20Wedding&amp;dates=20270313/20270315&amp;location=Nagpur&amp;details=Save%20the%20date!%20Formal%20invitation%20to%20follow." data-t="g_wed">Wedding</a>
+          <a id="g-rem" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Book%20tickets%3A%20Aryan%20%26%20Mahima%27s%20wedding%20(13-14%20Mar)&amp;dates=20270110/20270111&amp;location=Nagpur&amp;details=Time%20to%20book%20travel%20for%20the%20wedding%20in%20Nagpur%20on%2013-14%20March." data-t="g_rem">Ticket reminder</a>
+        </p>
+        <p id="alt-file" class="alt" hidden><a href="/aryan-mahima-wedding.ics" data-t="samsung">Samsung phone? Use the calendar file</a></p>
+      </div>
+
+      <div id="hint" class="hint" hidden>
+        <p id="hint-android" data-t="hint_android" hidden>Button not working? Open this page in Chrome.</p>
+        <p id="hint-ios" data-t="hint_ios" hidden>Button not working? Tap ••• and choose Open in Safari.</p>
+        <p><a id="chrome" href="#" data-t="chrome" hidden>Open in Chrome</a> <button id="copy" type="button" data-t="copy">Copy link</button></p>
+      </div>
+    </div>
+  </main>
+</div>
 <script>
 (function(){
+  var T={
+    en:{std:"Save the Date",names:"Aryan & Mahima",date:"13 & 14 March 2027",city:"Nagpur",
+      invite:"Invitation to follow.",add:"Add to my calendar",add_google:"Add to Google Calendar",
+      add_step2:"Step 2: add the ticket reminder",note:"Adds the wedding, and a reminder on 10 January to book tickets.",
+      or:"Or add with Google Calendar:",g_wed:"Wedding",g_rem:"Ticket reminder",samsung:"Samsung phone? Use the calendar file",
+      step_ios:"Now tap Add All.",step_other:"Open the downloaded file to add both dates.",step_google:"Tap Save, then come back here.",
+      step_done:"Both dates added. See you in Nagpur!",
+      hint_android:"Button not working? Open this page in Chrome.",hint_ios:"Button not working? Tap ••• and choose Open in Safari.",
+      chrome:"Open in Chrome",copy:"Copy link",copied:"Link copied",copy_fail:"Press and hold the address bar to copy",
+      days:"days to go",day:"day to go",today:"Today is the wedding day!"},
+    hi:{std:"तारीख़ याद रखिए",names:"आर्यन और महिमा",date:"13 और 14 मार्च 2027",city:"नागपुर",
+      invite:"निमंत्रण जल्द ही आएगा।",add:"मेरे कैलेंडर में जोड़ें",add_google:"Google कैलेंडर में जोड़ें",
+      add_step2:"दूसरा कदम: टिकट रिमाइंडर जोड़ें",note:"शादी की तारीख़ और 10 जनवरी को टिकट बुक करने का रिमाइंडर जुड़ जाएगा।",
+      or:"या Google कैलेंडर से जोड़ें:",g_wed:"शादी",g_rem:"टिकट रिमाइंडर",samsung:"Samsung फ़ोन? कैलेंडर फ़ाइल से जोड़ें",
+      step_ios:"अब Add All दबाएँ।",step_other:"डाउनलोड हुई फ़ाइल खोलें, दोनों तारीख़ें जुड़ जाएँगी।",step_google:"Save दबाएँ, फिर यहाँ वापस आएँ।",
+      step_done:"दोनों तारीख़ें जुड़ गईं। नागपुर में मिलते हैं!",
+      hint_android:"बटन काम नहीं कर रहा? यह पेज Chrome में खोलें।",hint_ios:"बटन काम नहीं कर रहा? ••• दबाकर Open in Safari चुनें।",
+      chrome:"Chrome में खोलें",copy:"लिंक कॉपी करें",copied:"लिंक कॉपी हो गया",copy_fail:"कॉपी करने के लिए ऊपर का पता दबाकर रखें",
+      days:"दिन बाकी",day:"दिन बाकी",today:"आज शादी का दिन है!"},
+    mr:{std:"तारीख लक्षात ठेवा",names:"आर्यन आणि महिमा",date:"13 आणि 14 मार्च 2027",city:"नागपूर",
+      invite:"निमंत्रण लवकरच येईल.",add:"माझ्या कॅलेंडरमध्ये जोडा",add_google:"Google कॅलेंडरमध्ये जोडा",
+      add_step2:"दुसरी पायरी: तिकीट रिमाइंडर जोडा",note:"लग्नाची तारीख आणि 10 जानेवारीला तिकीट बुक करण्याचा रिमाइंडर जोडला जाईल.",
+      or:"किंवा Google कॅलेंडरने जोडा:",g_wed:"लग्न",g_rem:"तिकीट रिमाइंडर",samsung:"Samsung फोन? कॅलेंडर फाइल वापरा",
+      step_ios:"आता Add All दाबा.",step_other:"डाउनलोड झालेली फाइल उघडा, दोन्ही तारखा जोडल्या जातील.",step_google:"Save दाबा, मग इथे परत या.",
+      step_done:"दोन्ही तारखा जोडल्या. नागपूरमध्ये भेटूया!",
+      hint_android:"बटण चालत नाही? हे पेज Chrome मध्ये उघडा.",hint_ios:"बटण चालत नाही? ••• दाबा आणि Open in Safari निवडा.",
+      chrome:"Chrome मध्ये उघडा",copy:"लिंक कॉपी करा",copied:"लिंक कॉपी झाली",copy_fail:"कॉपी करण्यासाठी वरचा पत्ता दाबून ठेवा",
+      days:"दिवस बाकी",day:"दिवस बाकी",today:"आज लग्नाचा दिवस!"}
+  };
+
   var ua=navigator.userAgent||"";
   var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
   var android=/Android/.test(ua);
-  var inapp=/; wv\)|FBAN|FBAV|Instagram|WhatsApp/i.test(ua);
-  if(inapp)document.body.classList.add("inapp");
+  var inapp=/; wv\)|FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|Snapchat/i.test(ua);
+  var mode=android?"android":ios?"ios":"other";
 
-  var step=document.getElementById("step");
-  document.getElementById("add").addEventListener("click",function(){
-    step.textContent=ios?"When your calendar opens, tap Add All."
-      :android?"Tap Open on the downloaded file, then Add."
-      :"Open the downloaded file to add both events.";
+  function $(id){return document.getElementById(id)}
+  function store(kind,key,val){try{var s=window[kind];if(val===undefined)return s.getItem(key);s.setItem(key,val)}catch(e){return null}}
+
+  var add=$("add"),step=$("step"),copy=$("copy");
+  var G_WED=$("g-wed").href,G_REM=$("g-rem").href;
+  var lang="en",stepKey="",googleStep=0;
+
+  function t(k){return (T[lang]&&T[lang][k])||T.en[k]}
+  function say(k){stepKey=k;step.textContent=k?t(k):""}
+
+  // Android: two-step Google Calendar flow (many Android phones cannot open a .ics file)
+  function setButton(){
+    if(mode!=="android"){add.setAttribute("data-t","add");add.textContent=t("add");return}
+    var k=googleStep===1?"add_step2":"add_google";
+    add.setAttribute("data-t",k);add.textContent=t(k);
+    add.href=googleStep===1?G_REM:G_WED;
+  }
+  function syncGoogleStep(){
+    var s=parseInt(store("sessionStorage","am-step")||"0",10);
+    if(s===2){googleStep=0;setButton();say("step_done");store("sessionStorage","am-step","0");return}
+    if(s===googleStep)return;
+    googleStep=s===1?1:0;
+    setButton();
+    if(s===1)say("step_google");
+  }
+
+  function setLang(l){
+    lang=T[l]?l:"en";
+    document.documentElement.lang=lang;
+    var els=document.querySelectorAll("[data-t]");
+    for(var i=0;i<els.length;i++){var k=els[i].getAttribute("data-t");if(T[lang][k])els[i].textContent=T[lang][k]}
+    var bs=document.querySelectorAll(".langs button");
+    for(var j=0;j<bs.length;j++)bs[j].setAttribute("aria-pressed",String(bs[j].getAttribute("data-lang")===lang));
+    setButton();
+    if(stepKey)step.textContent=t(stepKey);
+    if(copy.getAttribute("data-state"))copy.textContent=t(copy.getAttribute("data-state"));
+  }
+
+  // first choice: what the guest picked before, then the phone's language, then English
+  var saved=store("localStorage","am-lang"),pick="en";
+  if(T[saved])pick=saved;
+  else{var nl=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]);
+    for(var n=0;n<nl.length;n++){var c=String(nl[n]).slice(0,2).toLowerCase();if(c==="hi"||c==="mr"){pick=c;break}if(c==="en")break}}
+
+  document.querySelector(".langs").addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest("button[data-lang]"):null;if(!b)return;
+    store("localStorage","am-lang",b.getAttribute("data-lang"));setLang(b.getAttribute("data-lang"));
   });
 
-  var copy=document.getElementById("copy");
+  if(mode==="android"){$("alt-google").hidden=true;$("alt-file").hidden=false}
+  add.addEventListener("click",function(){
+    if(mode==="android"){store("sessionStorage","am-step",googleStep===1?"2":"1");say("step_google");return}
+    say(mode==="ios"?"step_ios":"step_other");
+  });
+  // coming back from Google Calendar: same tab (back button), bfcache, or a reload
+  window.addEventListener("pageshow",syncGoogleStep);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)syncGoogleStep()});
+
+  // in-app browsers (WhatsApp on Android, Instagram, Facebook): show the way out
+  if(inapp){
+    $("hint").hidden=false;
+    if(android){
+      $("hint-android").hidden=false;
+      var ch=$("chrome");ch.hidden=false;
+      ch.href="intent://"+location.host+location.pathname+"#Intent;scheme="+location.protocol.replace(":","")+";package=com.android.chrome;end";
+    }else $("hint-ios").hidden=false;
+  }
+
   copy.addEventListener("click",function(){
-    var done=function(){copy.textContent="Link copied"};
-    try{navigator.clipboard.writeText(location.origin+location.pathname).then(done,fallback)}catch(e){fallback()}
+    var url=location.origin+location.pathname;
+    function done(){copy.setAttribute("data-state","copied");copy.textContent=t("copied")}
     function fallback(){
-      var t=document.createElement("textarea");t.value=location.origin+location.pathname;
-      document.body.appendChild(t);t.select();
-      try{document.execCommand("copy");done()}catch(e){copy.textContent="Press and hold the address bar"}
-      document.body.removeChild(t);
+      var x=document.createElement("textarea");x.value=url;x.setAttribute("readonly","");x.style.position="fixed";x.style.opacity="0";
+      document.body.appendChild(x);x.select();
+      try{if(document.execCommand("copy"))done();else throw 0}catch(e){copy.setAttribute("data-state","copy_fail");copy.textContent=t("copy_fail")}
+      document.body.removeChild(x);
     }
+    try{navigator.clipboard.writeText(url).then(done,fallback)}catch(e){fallback()}
   });
+
+  // split-flap days-to-go board, counted on India time so every guest sees the same number
+  (function(){
+    var now=new Date(),ist=new Date(now.getTime()+(330+now.getTimezoneOffset())*60000);
+    var days=Math.round((Date.UTC(2027,2,13)-Date.UTC(ist.getFullYear(),ist.getMonth(),ist.getDate()))/864e5);
+    var box=$("countdown"),flaps=box.querySelector(".flaps"),label=$("cd-label");
+    if(days<-1)return;
+    box.hidden=false;
+    if(days<=0){flaps.hidden=true;label.setAttribute("data-t","today");return}
+    label.setAttribute("data-t",days===1?"day":"days");
+    $("cd-num").textContent=days+" ";
+    var digits=String(days<10?"0"+days:days).split("");
+    var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var FLIP=70;
+    function half(cls,d){return '<span class="h '+cls+'"><span>'+d+'</span></span>'}
+    function set(tile,cls,d){tile.querySelector("."+cls+">span").textContent=d}
+    digits.forEach(function(target,i){
+      var tile=document.createElement("span"),start=calm?target:String((+target+5+i*3)%10);
+      tile.className="flap";
+      tile.innerHTML=half("t",start)+half("b",start)+half("ft",start)+half("fb",start);
+      flaps.appendChild(tile);
+      if(calm)return;
+      var steps=7+i*3,cur=+start,k=0;
+      setTimeout(function next(){
+        if(k>=steps&&String(cur)===target)return;
+        var to=k>=steps-1?+target:(cur+1)%10;
+        set(tile,"t",to);set(tile,"fb",to);set(tile,"ft",cur);set(tile,"b",cur);
+        tile.classList.remove("go");void tile.offsetWidth;tile.classList.add("go");
+        setTimeout(function(){set(tile,"b",to);set(tile,"ft",to);tile.classList.remove("go")},FLIP*2);
+        cur=to;k++;
+        setTimeout(next,FLIP*2+40);
+      },400+i*120);
+    });
+  })();
+
+  setLang(pick);
+  syncGoogleStep();
 })();
 </script>
+<script src="/scene.js" defer></script>
 </body>
 </html>

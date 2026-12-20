@@ -1,3 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Photo coming soon">
-<circle cx="120" cy="120" r="118" fill="#E0A100" opacity=".18"/><circle cx="120" cy="120" r="118" fill="none" stroke="#E0A100" stroke-width="3"/>
-<text x="120" y="140" text-anchor="middle" font-family="Georgia,serif" font-size="64" fill="#E0A100">A &amp; M</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="480" height="600" role="img" aria-label="Aryan and Mahima monogram, photo coming soon">
+<style>.p{fill:#f6e9d5}.g{fill:none;stroke:#de9c31}.s{fill:none;stroke:#3a1e0e}.i{fill:#3a1e0e}.a{fill:#c9212e}</style>
+<rect class="p" width="160" height="200"/>
+<path class="g" stroke-width="1.5" d="M6 194V84a74 74 0 0 1 148 0v110"/>
+<path class="g" stroke-width=".75" d="M14 194V86a66 66 0 0 1 132 0v108"/>
+<path class="s" stroke-width="2" d="M0 195h160"/>
+<text class="i" x="47" y="140" font-family="Georgia,serif" font-weight="700" font-size="46" text-anchor="middle">A</text>
+<text class="a" x="80" y="128" font-family="Georgia,serif" font-weight="700" font-size="21" text-anchor="middle">&amp;</text>
+<text class="i" x="115" y="140" font-family="Georgia,serif" font-weight="700" font-size="46" text-anchor="middle">M</text>
+</svg>
