@@ -9,9 +9,11 @@ long=$(tr -d '\r' < "$f" | awk 'length>75' | wc -l); [ "$long" -eq 0 ] && echo "
 grep -q $'^UID:6d4868dd-77d6-42c0-8948-889e2f21f476@aryan-mahima\r' "$f" && echo "PASS wedding UID unchanged" || { echo "FAIL wedding UID changed"; ok=0; }
 grep -q $'^UID:85454b27-3e3f-4f7d-8031-cac6cfb47612@aryan-mahima\r' "$f" && echo "PASS reminder UID unchanged" || { echo "FAIL reminder UID changed"; ok=0; }
 [ "$(grep -c '^DTSTAMP:' "$f")" -eq 2 ] && echo "PASS 2 DTSTAMPs" || { echo "FAIL DTSTAMP count"; ok=0; }
-grep -q $'^DTSTART;VALUE=DATE:20270313\r' "$f" && grep -q $'^DTEND;VALUE=DATE:20270315\r' "$f" && echo "PASS wedding all-day 13-14 Mar (DTEND 15 Mar, exclusive)" || { echo "FAIL wedding dates"; ok=0; }
+grep -q $'^DTSTART;VALUE=DATE:20270314\r' "$f" && grep -q $'^DTEND;VALUE=DATE:20270315\r' "$f" && ! grep -q $'^DTSTART;VALUE=DATE:20270313\r' "$f" && echo "PASS wedding all-day 14 Mar only (DTEND 15 Mar, exclusive)" || { echo "FAIL wedding dates"; ok=0; }
 grep -q $'^DTSTART;VALUE=DATE:20270110\r' "$f" && grep -q $'^DTEND;VALUE=DATE:20270111\r' "$f" && echo "PASS reminder all-day 10 Jan" || { echo "FAIL reminder dates"; ok=0; }
-[ "$(grep -c $'^SEQUENCE:1\r' "$f")" -eq 2 ] && echo "PASS both events SEQUENCE 1 (wedding: dates added to the name; reminder: made all-day)" || { echo "FAIL SEQUENCE"; ok=0; }
-grep -q $'^SUMMARY:Aryan & Mahima\'s Wedding (13-14 Mar)\r' "$f" && echo "PASS wedding name shows both days" || { echo "FAIL wedding name"; ok=0; }
+[ "$(grep -c $'^SEQUENCE:3\r' "$f")" -eq 2 ] && echo "PASS both updated events SEQUENCE 3" || { echo "FAIL SEQUENCE"; ok=0; }
+grep -q $'^SUMMARY:Aryan & Mahima\'s Wedding (14th March 2027)\r' "$f" && echo "PASS wedding title shows 14th March 2027" || { echo "FAIL wedding title"; ok=0; }
+grep -q $'^SUMMARY:Book tickets: Aryan & Mahima\'s wedding (14th March 2027)\r' "$f" && echo "PASS ticket reminder title shows wedding date" || { echo "FAIL reminder title"; ok=0; }
+grep -q $'^DESCRIPTION:Time to book travel for the wedding in Nagpur on 14th March.\r' "$f" && echo "PASS ticket reminder description shows 14th March" || { echo "FAIL reminder description"; ok=0; }
 grep -q $'^TRIGGER:PT10H\r' "$f" && echo "PASS VALARM at 10:00 on the reminder day" || { echo "FAIL VALARM"; ok=0; }
 [ $ok -eq 1 ] && echo "ALL GOOD" || exit 1
