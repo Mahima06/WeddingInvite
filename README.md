@@ -1,4 +1,4 @@
-# Aryan & Mahima: save-the-date page
+# Mahima & Aryan: save-the-date page
 
 One static page (`index.html`, CSS and JS inline), one calendar file, no backend, no tracking, no outside requests.
 

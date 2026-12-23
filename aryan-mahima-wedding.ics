@@ -1,6 +1,6 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Aryan and Mahima//Save the Date//EN
+PRODID:-//Mahima and Aryan//Save the Date//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
@@ -9,7 +9,7 @@ DTSTAMP:20261220T000000Z
 SEQUENCE:1
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270315
-SUMMARY:Aryan & Mahima's Wedding (13-14 Mar)
+SUMMARY:Mahima & Aryan's Wedding (13-14 Mar)
 LOCATION:Nagpur
 DESCRIPTION:Save the date! Formal invitation to follow.
 STATUS:CONFIRMED
@@ -21,14 +21,14 @@ DTSTAMP:20261220T000000Z
 SEQUENCE:1
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
-SUMMARY:Book tickets: Aryan & Mahima's wedding (13-14 Mar)
+SUMMARY:Book tickets: Mahima & Aryan's wedding (13-14 Mar)
 LOCATION:Nagpur
 DESCRIPTION:Time to book travel for the wedding in Nagpur on 13-14 March.
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Book tickets: Aryan & Mahima's wedding
+DESCRIPTION:Book tickets: Mahima & Aryan's wedding
 TRIGGER:PT10H
 END:VALARM
 END:VEVENT
